@@ -1,0 +1,2398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Influence OS — A System to Map, Measure, and Simulate Human Influence | 影响力操作系统</title>
+
+<!-- SEO · GEO -->
+<meta name="description" content="Influence OS models human society as a dynamic network of influence — strength, direction, propagation speed, amplification. Six interactive modules: relationship graph, influence scoring, propagation simulator, narrative engine, power analyzer, strategy simulator.">
+<meta name="keywords" content="influence network, social network analysis, network centrality, propagation model, opinion dynamics, power structure, viral spread, narrative analysis, influence operating system, 影响力, 网络分析, 传播模型, 舆论动力学">
+<meta name="author" content="Gewenbo">
+<link rel="canonical" href="https://influence-os.psyverse.fun/">
+<link rel="alternate" hreflang="en" href="https://influence-os.psyverse.fun/">
+<link rel="alternate" hreflang="zh-CN" href="https://influence-os.psyverse.fun/">
+<link rel="alternate" hreflang="x-default" href="https://influence-os.psyverse.fun/">
+<meta property="og:title" content="Influence OS — A System to Map, Measure, and Simulate Human Influence">
+<meta property="og:description" content="Society as a dynamic network. Six live modules: graph, scoring, propagation, narrative, power, strategy.">
+<meta property="og:url" content="https://influence-os.psyverse.fun/">
+<meta property="og:site_name" content="Psyverse">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Influence OS — Map, Measure, Simulate Human Influence">
+<meta name="twitter:description" content="Influence as a system, not a feed. Live network modules.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#06070a">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Influence OS",
+  "description": "A system to map, measure, and simulate human influence. Six interactive modules across relationship graph, influence scoring, propagation, narrative, power structure, and strategy simulation.",
+  "url": "https://influence-os.psyverse.fun/",
+  "inLanguage": ["en", "zh-CN"],
+  "author": { "@type": "Person", "name": "Gewenbo", "url": "https://psyverse.fun/" },
+  "publisher": { "@type": "Organization", "name": "Psyverse", "url": "https://psyverse.fun/" }
+}
+</script>
+<!-- /SEO · GEO -->
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%2306070a'/><circle cx='16' cy='16' r='3' fill='%23ff3a3a'/><circle cx='6' cy='8' r='2' fill='%23e6b94d'/><circle cx='26' cy='8' r='2' fill='%233ad6e6'/><circle cx='6' cy='24' r='2' fill='%233ad6e6'/><circle cx='26' cy='24' r='2' fill='%23d946ef'/><line x1='16' y1='16' x2='6' y2='8' stroke='%23ff3a3a' stroke-width='0.6' opacity='0.7'/><line x1='16' y1='16' x2='26' y2='8' stroke='%23ff3a3a' stroke-width='0.6' opacity='0.7'/><line x1='16' y1='16' x2='6' y2='24' stroke='%23ff3a3a' stroke-width='0.6' opacity='0.7'/><line x1='16' y1='16' x2='26' y2='24' stroke='%23ff3a3a' stroke-width='0.6' opacity='0.7'/></svg>">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,700;9..144,900&family=JetBrains+Mono:wght@300;400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&family=Noto+Serif+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #06070a;
+  --bg-1: #0a0c11;
+  --bg-2: #10131a;
+  --bg-3: #161a23;
+  --line: #1c2030;
+  --line-2: #262b3d;
+  --ink: #f5f5f0;
+  --ink-dim: #9aa0b0;
+  --ink-faint: #5a6075;
+  --red: #ff3a3a;
+  --red-dim: #8a1f1f;
+  --gold: #e6b94d;
+  --gold-dim: #7a6228;
+  --cyan: #3ad6e6;
+  --cyan-dim: #1a6973;
+  --magenta: #d946ef;
+  --magenta-dim: #6e1f7d;
+  --green: #4ade80;
+  --serif: 'Fraunces', 'Noto Serif SC', Georgia, serif;
+  --serif-cn: 'Noto Serif SC', 'Fraunces', serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+  --sans: 'IBM Plex Sans', system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-weight: 300;
+  line-height: 1.55;
+  overflow-x: hidden;
+  font-feature-settings: "ss01", "ss02";
+}
+
+/* Background system */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 60px 60px;
+  opacity: 0.4;
+  z-index: -2;
+  mask-image: radial-gradient(ellipse at 50% 30%, black 30%, transparent 80%);
+  pointer-events: none;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 700px 500px at 15% 20%, rgba(255,58,58,0.07), transparent 60%),
+    radial-gradient(ellipse 600px 400px at 85% 60%, rgba(58,214,230,0.05), transparent 60%),
+    radial-gradient(ellipse 500px 300px at 50% 100%, rgba(217,70,239,0.05), transparent 60%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+a { color: inherit; text-decoration: none; }
+
+/* TOP BAR */
+.bar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 28px;
+  backdrop-filter: blur(14px);
+  background: rgba(6,7,10,0.78);
+  border-bottom: 1px solid var(--line);
+}
+.bar-left { display: flex; align-items: center; gap: 14px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.05em; color: var(--ink-dim); text-transform: uppercase; }
+.bar-logo {
+  width: 32px; height: 32px;
+  display: grid; place-items: center;
+  border: 1px solid var(--line-2);
+  background: var(--bg-2);
+  position: relative;
+}
+.bar-logo svg { width: 22px; height: 22px; }
+.bar-status {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 8px; background: rgba(74,222,128,0.1); color: var(--green); border: 1px solid rgba(74,222,128,0.25);
+  font-size: 10px;
+}
+.bar-status::before {
+  content: ''; width: 6px; height: 6px; background: var(--green); border-radius: 50%;
+  animation: pulse 1.6s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+.bar-right { display: flex; align-items: center; gap: 22px; }
+.bar-nav { display: flex; gap: 18px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; color: var(--ink-dim); text-transform: uppercase; }
+.bar-nav a { transition: color 0.2s; position: relative; }
+.bar-nav a::before { content: '·'; color: var(--red); margin-right: 6px; opacity: 0; transition: 0.2s; }
+.bar-nav a:hover { color: var(--ink); }
+.bar-nav a:hover::before { opacity: 1; }
+
+.lang-toggle {
+  display: flex; border: 1px solid var(--line-2);
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.05em;
+}
+.lang-toggle button {
+  background: transparent; color: var(--ink-dim); border: none;
+  padding: 6px 12px; cursor: pointer; font-family: inherit; font-size: inherit;
+  transition: 0.2s;
+}
+.lang-toggle button.active { background: var(--red); color: var(--bg); }
+
+/* HERO */
+.hero {
+  min-height: 100vh; display: grid; place-items: center;
+  padding: 110px 28px 70px; position: relative;
+}
+.hero-inner {
+  max-width: 1360px; width: 100%;
+  display: grid; grid-template-columns: 1.3fr 1fr; gap: 64px;
+  align-items: center;
+}
+
+.hero-spec {
+  font-family: var(--mono); font-size: 11px; color: var(--red);
+  letter-spacing: 0.2em; text-transform: uppercase;
+  margin-bottom: 28px; display: flex; align-items: center; gap: 12px;
+}
+.hero-spec::before { content: ''; width: 32px; height: 1px; background: var(--red); }
+
+h1.hero-title {
+  font-family: var(--serif); font-weight: 300;
+  font-size: clamp(44px, 5.8vw, 86px); line-height: 0.96;
+  letter-spacing: -0.025em; margin-bottom: 30px;
+}
+h1.hero-title em {
+  font-style: italic; font-weight: 500; color: var(--red);
+  position: relative;
+}
+h1.hero-title em::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 4px;
+  height: 1px; background: var(--red); opacity: 0.4;
+}
+
+.hero-sub {
+  font-size: 18px; color: var(--ink-dim); max-width: 600px;
+  margin-bottom: 36px; line-height: 1.65; font-weight: 300;
+}
+
+.hero-stats {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--line-2); background: var(--bg-2);
+  margin-bottom: 32px;
+}
+.hero-stat {
+  padding: 14px 16px; border-right: 1px solid var(--line);
+}
+.hero-stat:last-child { border-right: none; }
+.hero-stat-num {
+  font-family: var(--serif); font-size: 26px; font-weight: 400;
+  color: var(--ink); line-height: 1; margin-bottom: 4px;
+  letter-spacing: -0.02em;
+}
+.hero-stat-num.red { color: var(--red); }
+.hero-stat-num.gold { color: var(--gold); }
+.hero-stat-num.cyan { color: var(--cyan); }
+.hero-stat-num.magenta { color: var(--magenta); }
+.hero-stat-label {
+  font-family: var(--mono); font-size: 9px; color: var(--ink-faint);
+  letter-spacing: 0.12em; text-transform: uppercase;
+}
+
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; padding: 13px 22px;
+  border: 1px solid var(--ink); color: var(--ink);
+  background: transparent; cursor: pointer; transition: 0.2s;
+}
+.btn:hover { background: var(--ink); color: var(--bg); }
+.btn-primary { background: var(--red); color: var(--ink); border-color: var(--red); }
+.btn-primary:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+/* Hero diagram */
+.hero-vis {
+  aspect-ratio: 1;
+  border: 1px solid var(--line-2);
+  background: var(--bg-1);
+  position: relative; overflow: hidden;
+}
+.hero-vis-label {
+  position: absolute; top: 14px; left: 14px;
+  font-family: var(--mono); font-size: 10px; color: var(--ink-faint);
+  letter-spacing: 0.12em; text-transform: uppercase; z-index: 5;
+}
+.hero-vis-readout {
+  position: absolute; bottom: 14px; right: 14px;
+  font-family: var(--mono); font-size: 10px; color: var(--ink-faint);
+  letter-spacing: 0.05em; text-align: right;
+}
+.hero-vis-readout .red { color: var(--red); }
+.hero-vis svg { width: 100%; height: 100%; }
+
+/* SECTION */
+section {
+  padding: 130px 28px; position: relative;
+}
+.section-inner { max-width: 1360px; margin: 0 auto; }
+
+.section-spec {
+  font-family: var(--mono); font-size: 10px; color: var(--ink-faint);
+  letter-spacing: 0.2em; text-transform: uppercase;
+  margin-bottom: 22px; display: flex; align-items: center; gap: 10px;
+}
+.section-spec-dot {
+  width: 6px; height: 6px; background: var(--red); border-radius: 50%;
+}
+
+.section-title {
+  font-family: var(--serif); font-weight: 300;
+  font-size: clamp(34px, 4.2vw, 60px); line-height: 1.05;
+  letter-spacing: -0.02em; margin-bottom: 22px; max-width: 980px;
+}
+.section-title em { font-style: italic; color: var(--red); }
+.section-title em.gold { color: var(--gold); }
+.section-title em.cyan { color: var(--cyan); }
+.section-title em.magenta { color: var(--magenta); }
+
+.section-lede {
+  font-size: 17px; color: var(--ink-dim); max-width: 760px;
+  margin-bottom: 56px; line-height: 1.6;
+}
+
+/* THESIS / EQUATION SECTION */
+.thesis-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1px; background: var(--line); border: 1px solid var(--line);
+  margin-bottom: 24px;
+}
+.thesis-card {
+  padding: 36px 32px; background: var(--bg-2); position: relative;
+}
+.thesis-card-tag {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.15em;
+  text-transform: uppercase; color: var(--red); margin-bottom: 16px;
+}
+.thesis-card h3 {
+  font-family: var(--serif); font-weight: 400; font-size: 24px;
+  line-height: 1.2; margin-bottom: 14px; letter-spacing: -0.01em;
+}
+.thesis-card p { color: var(--ink-dim); font-size: 15px; line-height: 1.65; }
+
+.equation {
+  background: var(--bg-2); border: 1px solid var(--line-2);
+  padding: 36px 40px; font-family: var(--mono); position: relative;
+  overflow-x: auto;
+}
+.equation-tag {
+  font-family: var(--mono); font-size: 10px; color: var(--red);
+  letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 18px;
+}
+.equation-line {
+  font-size: 15px; color: var(--ink); line-height: 1.9;
+  white-space: pre; letter-spacing: 0.01em;
+}
+.equation-line .var { color: var(--red); }
+.equation-line .gold { color: var(--gold); }
+.equation-line .cyan { color: var(--cyan); }
+.equation-line .magenta { color: var(--magenta); }
+.equation-line .com { color: var(--ink-faint); }
+
+/* MODULE FRAME */
+.module {
+  border: 1px solid var(--line-2); background: var(--bg-2);
+  margin-top: 40px; position: relative;
+}
+.module-head {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 18px 24px; border-bottom: 1px solid var(--line);
+  background: var(--bg-3);
+}
+.module-head-l {
+  font-family: var(--mono); font-size: 11px; color: var(--ink-dim);
+  letter-spacing: 0.1em; text-transform: uppercase;
+}
+.module-head-l strong { color: var(--ink); margin-right: 10px; }
+.module-head-r {
+  display: flex; gap: 14px; font-family: var(--mono);
+  font-size: 10px; color: var(--ink-faint); letter-spacing: 0.1em;
+}
+.module-head-r .live { color: var(--green); }
+.module-head-r .live::before {
+  content: '●'; margin-right: 4px; animation: pulse 1.6s ease-in-out infinite;
+}
+
+.module-body {
+  display: grid; grid-template-columns: 1.7fr 1fr;
+  min-height: 540px;
+}
+.module-canvas {
+  border-right: 1px solid var(--line);
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255,58,58,0.03), transparent 70%),
+    var(--bg-1);
+  position: relative; overflow: hidden;
+}
+.module-canvas svg { width: 100%; height: 100%; cursor: grab; display: block; }
+.module-canvas svg:active { cursor: grabbing; }
+
+.module-side {
+  padding: 28px 26px; display: flex; flex-direction: column; gap: 24px;
+  overflow-y: auto;
+}
+
+.side-block-title {
+  font-family: var(--mono); font-size: 10px; color: var(--red);
+  letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 12px;
+  padding-bottom: 8px; border-bottom: 1px solid var(--line);
+}
+
+.side-controls { display: flex; flex-direction: column; gap: 14px; }
+.ctrl {
+  display: grid; grid-template-columns: 1fr auto;
+  gap: 8px; align-items: center;
+}
+.ctrl-l {
+  font-family: var(--mono); font-size: 10px; color: var(--ink-dim);
+  letter-spacing: 0.08em; text-transform: uppercase;
+}
+.ctrl-v {
+  font-family: var(--mono); font-size: 11px; color: var(--ink);
+  font-weight: 500;
+}
+.ctrl-bar {
+  grid-column: 1 / -1;
+  height: 4px; background: var(--bg-3); position: relative;
+  border: 1px solid var(--line);
+}
+.ctrl-bar-fill {
+  position: absolute; top: 0; left: 0; bottom: 0;
+  background: var(--red); transition: width 0.3s ease;
+}
+.ctrl-bar-fill.gold { background: var(--gold); }
+.ctrl-bar-fill.cyan { background: var(--cyan); }
+.ctrl-bar-fill.magenta { background: var(--magenta); }
+
+input[type="range"] {
+  -webkit-appearance: none; appearance: none;
+  background: transparent; width: 100%;
+  height: 18px; cursor: pointer;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 2px; background: var(--line-2);
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 12px; height: 12px; background: var(--red); margin-top: -5px;
+  border-radius: 0; cursor: pointer;
+}
+input[type="range"].cyan::-webkit-slider-thumb { background: var(--cyan); }
+input[type="range"].gold::-webkit-slider-thumb { background: var(--gold); }
+input[type="range"].magenta::-webkit-slider-thumb { background: var(--magenta); }
+
+.btn-group {
+  display: flex; border: 1px solid var(--line-2);
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em;
+}
+.btn-group button {
+  flex: 1; background: transparent; border: none;
+  border-right: 1px solid var(--line-2);
+  color: var(--ink-dim); padding: 9px 10px; cursor: pointer;
+  font-family: inherit; font-size: inherit; text-transform: uppercase;
+  transition: 0.15s;
+}
+.btn-group button:last-child { border-right: none; }
+.btn-group button.active { background: var(--red); color: var(--bg); }
+.btn-group button:hover:not(.active) { color: var(--ink); }
+
+.action-btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 12px 14px; background: var(--red); color: var(--ink);
+  border: 1px solid var(--red); cursor: pointer;
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; transition: 0.15s;
+}
+.action-btn:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.action-btn.ghost { background: transparent; color: var(--ink); }
+.action-btn.ghost:hover { background: var(--ink); color: var(--bg); }
+
+/* TABLE / LEADERBOARD */
+.lb-table {
+  width: 100%; border-collapse: collapse;
+  font-family: var(--mono); font-size: 11px;
+}
+.lb-table th {
+  text-align: left; padding: 8px 6px;
+  color: var(--ink-faint); font-weight: 400;
+  letter-spacing: 0.1em; text-transform: uppercase; font-size: 9px;
+  border-bottom: 1px solid var(--line);
+}
+.lb-table th.r, .lb-table td.r { text-align: right; }
+.lb-table td {
+  padding: 9px 6px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-dim);
+}
+.lb-table tr:hover td { color: var(--ink); background: var(--bg-3); cursor: pointer; }
+.lb-table .rank { color: var(--ink-faint); width: 22px; }
+.lb-table .name { color: var(--ink); font-weight: 500; }
+.lb-table .score-cell {
+  position: relative; padding-right: 14px;
+}
+.lb-table .score-bar {
+  position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+  height: 3px; background: var(--red); opacity: 0.4;
+}
+
+.cat-pill {
+  display: inline-block; padding: 1px 6px; font-size: 9px;
+  letter-spacing: 0.1em; text-transform: uppercase;
+}
+.cat-pill.media { background: rgba(255,58,58,0.15); color: var(--red); }
+.cat-pill.gov { background: rgba(230,185,77,0.15); color: var(--gold); }
+.cat-pill.tech { background: rgba(58,214,230,0.15); color: var(--cyan); }
+.cat-pill.fin { background: rgba(217,70,239,0.15); color: var(--magenta); }
+.cat-pill.civ { background: rgba(154,160,176,0.15); color: var(--ink-dim); }
+
+/* PROPAGATION */
+.prop-stats {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 10px; margin-bottom: 8px;
+}
+.prop-stat {
+  background: var(--bg-3); border: 1px solid var(--line);
+  padding: 10px 12px;
+}
+.prop-stat-l {
+  font-family: var(--mono); font-size: 9px; color: var(--ink-faint);
+  letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 4px;
+}
+.prop-stat-v {
+  font-family: var(--serif); font-size: 22px; font-weight: 400;
+  color: var(--red); line-height: 1;
+}
+
+.timeline {
+  height: 80px; background: var(--bg-3); border: 1px solid var(--line);
+  position: relative; overflow: hidden;
+}
+
+/* NARRATIVE */
+.narrative-bars { display: flex; flex-direction: column; gap: 14px; }
+.narr {
+  display: grid; grid-template-rows: auto auto;
+  gap: 6px;
+}
+.narr-h {
+  display: flex; justify-content: space-between; align-items: baseline;
+  font-family: var(--mono); font-size: 11px;
+}
+.narr-h .name { color: var(--ink); }
+.narr-h .pct { color: var(--ink-faint); }
+.narr-bar {
+  height: 6px; background: var(--bg-3); border: 1px solid var(--line);
+  position: relative;
+}
+.narr-bar-fill {
+  position: absolute; top: 0; left: 0; bottom: 0;
+  transition: width 0.5s ease;
+}
+
+/* POWER ANALYZER */
+.power-findings {
+  display: grid; gap: 10px;
+}
+.finding {
+  background: var(--bg-3); border: 1px solid var(--line);
+  padding: 12px 14px; display: grid; grid-template-columns: auto 1fr auto;
+  gap: 12px; align-items: center;
+}
+.finding-icon {
+  width: 28px; height: 28px; background: var(--bg-2);
+  display: grid; place-items: center; font-family: var(--mono);
+  font-size: 12px; color: var(--red); border: 1px solid var(--red-dim);
+}
+.finding-body {
+  font-family: var(--mono); font-size: 11px; color: var(--ink-dim);
+  line-height: 1.5;
+}
+.finding-body strong { color: var(--ink); display: block; margin-bottom: 2px; font-weight: 500; }
+.finding-tag {
+  font-family: var(--mono); font-size: 9px; padding: 2px 6px;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  background: rgba(255,58,58,0.15); color: var(--red);
+}
+
+/* STRATEGY */
+.strat-goals {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+  background: var(--line); border: 1px solid var(--line);
+  margin-bottom: 24px;
+}
+.strat-goal {
+  background: var(--bg-3); padding: 16px; cursor: pointer;
+  transition: 0.2s; position: relative;
+}
+.strat-goal:hover { background: var(--bg-2); }
+.strat-goal.active { background: var(--red); color: var(--bg); }
+.strat-goal.active .strat-goal-d { color: rgba(6,7,10,0.8); }
+.strat-goal-l {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em;
+  text-transform: uppercase; margin-bottom: 6px;
+}
+.strat-goal-h {
+  font-family: var(--serif); font-size: 18px; font-weight: 400;
+  margin-bottom: 4px;
+}
+.strat-goal-d {
+  font-size: 12px; color: var(--ink-faint);
+}
+
+.strat-output {
+  background: var(--bg-3); border: 1px solid var(--line);
+  padding: 18px 20px;
+}
+.strat-output-h {
+  font-family: var(--mono); font-size: 10px; color: var(--red);
+  letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 12px;
+}
+.strat-step {
+  display: grid; grid-template-columns: 30px 1fr;
+  gap: 12px; align-items: start; margin-bottom: 14px;
+  font-family: var(--mono); font-size: 11px; color: var(--ink-dim);
+  line-height: 1.55;
+}
+.strat-step:last-child { margin-bottom: 0; }
+.strat-step-n {
+  background: var(--bg-2); border: 1px solid var(--red-dim);
+  text-align: center; padding: 4px; color: var(--red);
+}
+.strat-step strong { color: var(--ink); font-weight: 500; }
+
+/* AI LAYER */
+.ai-section {
+  background:
+    linear-gradient(180deg, transparent, rgba(255,58,58,0.04), transparent);
+}
+.ai-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+  margin-top: 32px;
+}
+.ai-card {
+  background: var(--bg-2); border: 1px solid var(--line-2);
+  padding: 28px;
+}
+.ai-card-h {
+  font-family: var(--mono); font-size: 10px; color: var(--red);
+  letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 16px;
+  display: flex; align-items: center; gap: 10px;
+}
+.ai-card-h::before {
+  content: ''; width: 6px; height: 6px; background: var(--red);
+  border-radius: 50%; animation: pulse 1.6s ease-in-out infinite;
+}
+.ai-card-text {
+  font-family: var(--serif); font-size: 18px; line-height: 1.55;
+  color: var(--ink); font-weight: 300; letter-spacing: -0.005em;
+  margin-bottom: 14px;
+}
+.ai-card-meta {
+  font-family: var(--mono); font-size: 10px; color: var(--ink-faint);
+  letter-spacing: 0.1em; text-transform: uppercase;
+  padding-top: 14px; border-top: 1px solid var(--line);
+}
+
+/* MANIFESTO */
+.manifesto {
+  background:
+    linear-gradient(180deg, transparent, rgba(255,58,58,0.03), transparent),
+    var(--bg);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 150px 28px;
+}
+.manifesto-inner { max-width: 920px; margin: 0 auto; text-align: center; }
+.manifesto-spec {
+  font-family: var(--mono); font-size: 11px; color: var(--red);
+  letter-spacing: 0.22em; text-transform: uppercase; margin-bottom: 32px;
+}
+.manifesto-text {
+  font-family: var(--serif); font-weight: 300;
+  font-size: clamp(26px, 3.6vw, 44px); line-height: 1.3;
+  letter-spacing: -0.02em; margin-bottom: 32px;
+}
+.manifesto-text em { font-style: italic; color: var(--red); }
+.manifesto-text em.gold { color: var(--gold); }
+
+/* FOOTER */
+footer { padding: 60px 28px 44px; border-top: 1px solid var(--line); }
+.footer-inner {
+  max-width: 1360px; margin: 0 auto;
+  display: flex; justify-content: space-between; align-items: end;
+  flex-wrap: wrap; gap: 32px;
+}
+.footer-left {
+  font-family: var(--mono); font-size: 11px; color: var(--ink-faint);
+  letter-spacing: 0.08em; line-height: 1.8;
+}
+.footer-left strong { color: var(--ink-dim); }
+.footer-right {
+  font-family: var(--serif); font-size: 14px; color: var(--ink-faint);
+  text-align: right;
+}
+.footer-right a { color: var(--red); }
+
+/* CN font swap */
+[data-lang="zh"] body,
+[data-lang="zh"] .hero-sub,
+[data-lang="zh"] .section-lede,
+[data-lang="zh"] .thesis-card p,
+[data-lang="zh"] .ai-card-text,
+[data-lang="zh"] .strat-goal-d {
+  font-feature-settings: normal;
+}
+[data-lang="zh"] h1.hero-title,
+[data-lang="zh"] .section-title,
+[data-lang="zh"] .thesis-card h3,
+[data-lang="zh"] .strat-goal-h,
+[data-lang="zh"] .manifesto-text,
+[data-lang="zh"] .ai-card-text {
+  font-family: var(--serif-cn);
+}
+
+/* RESPONSIVE */
+@media (max-width: 980px) {
+  .hero-inner { grid-template-columns: 1fr; gap: 48px; }
+  .module-body { grid-template-columns: 1fr; }
+  .module-canvas { min-height: 420px; border-right: none; border-bottom: 1px solid var(--line); }
+  .thesis-grid { grid-template-columns: 1fr; }
+  .ai-grid { grid-template-columns: 1fr; }
+  .strat-goals { grid-template-columns: 1fr; }
+  .hero-stats { grid-template-columns: repeat(2, 1fr); }
+  .bar-nav { display: none; }
+  .bar { padding: 10px 16px; }
+  section { padding: 90px 18px; }
+}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="bar-left">
+    <a href="#" class="bar-logo" aria-label="Influence OS">
+      <svg viewBox="0 0 32 32" fill="none">
+        <circle cx="16" cy="16" r="3" fill="#ff3a3a"/>
+        <circle cx="6" cy="8" r="2" fill="#e6b94d"/>
+        <circle cx="26" cy="8" r="2" fill="#3ad6e6"/>
+        <circle cx="6" cy="24" r="2" fill="#3ad6e6"/>
+        <circle cx="26" cy="24" r="2" fill="#d946ef"/>
+        <line x1="16" y1="16" x2="6" y2="8" stroke="#ff3a3a" stroke-width="0.6" opacity="0.7"/>
+        <line x1="16" y1="16" x2="26" y2="8" stroke="#ff3a3a" stroke-width="0.6" opacity="0.7"/>
+        <line x1="16" y1="16" x2="6" y2="24" stroke="#ff3a3a" stroke-width="0.6" opacity="0.7"/>
+        <line x1="16" y1="16" x2="26" y2="24" stroke="#ff3a3a" stroke-width="0.6" opacity="0.7"/>
+      </svg>
+    </a>
+    <span data-i18n="bar.tag">Influence OS · v0.1</span>
+    <span class="bar-status"><span data-i18n="bar.status">SIM ACTIVE</span></span>
+  </div>
+  <div class="bar-right">
+    <nav class="bar-nav">
+      <a href="#mod-graph" data-i18n="nav.graph">Graph</a>
+      <a href="#mod-score" data-i18n="nav.score">Score</a>
+      <a href="#mod-prop" data-i18n="nav.prop">Propagation</a>
+      <a href="#mod-narr" data-i18n="nav.narr">Narrative</a>
+      <a href="#mod-power" data-i18n="nav.power">Power</a>
+      <a href="#mod-strat" data-i18n="nav.strat">Strategy</a>
+    </nav>
+    <div class="lang-toggle">
+      <button data-lang-btn="en" class="active">EN</button>
+      <button data-lang-btn="zh">中文</button>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-spec" data-i18n="hero.spec">Operational Doctrine · Live Simulation · v0.1</div>
+      <h1 class="hero-title" data-i18n="hero.title" data-i18n-html="true">Society is a <em>network</em>. Influence is its <em>physics</em>.</h1>
+      <p class="hero-sub" data-i18n="hero.sub">Influence OS treats human society as a dynamic network where every relationship has weight, direction, and propagation speed. Six instrumented modules — graph, scoring, propagation, narrative, power, strategy — let you map who matters, measure how much, and simulate what happens next.</p>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-num red">512</div>
+          <div class="hero-stat-label" data-i18n="hero.stat.nodes">NODES TRACKED</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num gold">3,412</div>
+          <div class="hero-stat-label" data-i18n="hero.stat.edges">DIRECTED EDGES</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num cyan">14</div>
+          <div class="hero-stat-label" data-i18n="hero.stat.clusters">CLUSTERS DETECTED</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num magenta">7.2x</div>
+          <div class="hero-stat-label" data-i18n="hero.stat.amp">PEAK AMPLIFICATION</div>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <a href="#mod-graph" class="btn btn-primary"><span data-i18n="hero.cta1">Enter the system</span> →</a>
+        <a href="#thesis" class="btn"><span data-i18n="hero.cta2">Read the thesis</span></a>
+      </div>
+    </div>
+    <div class="hero-vis">
+      <div class="hero-vis-label">FIG.00 · LIVE NETWORK / 实时网络</div>
+      <svg viewBox="0 0 460 460" id="hero-svg"></svg>
+      <div class="hero-vis-readout">
+        <span class="red">●</span> SEED → 26 hops<br>
+        N₀ · 64 nodes · 142 edges
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THESIS -->
+<section id="thesis">
+  <div class="section-inner">
+    <div class="section-spec"><span class="section-spec-dot"></span><span data-i18n="thesis.spec">§01 · Thesis</span></div>
+    <h2 class="section-title" data-i18n="thesis.title" data-i18n-html="true">A feed shows you posts. <em>Influence OS</em> shows you <em class="gold">power</em>.</h2>
+    <p class="section-lede" data-i18n="thesis.lede">Most digital tools surface content. Influence OS surfaces structure: who actually moves opinion, how fast a claim mutates as it spreads, where the bottlenecks of attention sit, and which seven nodes — if you removed them — would collapse a coalition. It is not a social network. It is a microscope and a wind tunnel for the social field.</p>
+
+    <div class="thesis-grid">
+      <div class="thesis-card">
+        <div class="thesis-card-tag" data-i18n="thesis.c1.t">SURFACE LAYER</div>
+        <h3 data-i18n="thesis.c1.h">What feeds show</h3>
+        <p data-i18n="thesis.c1.p">Posts, likes, follower counts. A flat ranking by recency and engagement. You see the foam, never the current. The actual structure of who-influences-whom remains invisible — and that's exactly the structure that decides what you see next.</p>
+      </div>
+      <div class="thesis-card">
+        <div class="thesis-card-tag" style="color: var(--gold);" data-i18n="thesis.c2.t">SYSTEM LAYER</div>
+        <h3 data-i18n="thesis.c2.h">What Influence OS shows</h3>
+        <p data-i18n="thesis.c2.p">A weighted, directed graph with trust, frequency, authority on every edge. Centrality metrics on every node. A propagation engine that simulates how an idea flows from any seed across any topology. The structure is the product.</p>
+      </div>
+    </div>
+
+    <div class="equation">
+      <div class="equation-tag" data-i18n="eq.tag">SYSTEM MODEL · CORE EQUATIONS</div>
+      <div class="equation-line"><span class="com">// directed influence from i to j at time t</span></div>
+      <div class="equation-line">Influence<span class="com">(i → j, t)</span> = α · <span class="cyan">trust</span><span class="com">(i,j)</span> + β · <span class="gold">authority</span><span class="com">(i)</span> + γ · <span class="magenta">frequency</span><span class="com">(i,j)</span> + δ · <span class="var">position</span><span class="com">(j, G)</span></div>
+      <div class="equation-line"> </div>
+      <div class="equation-line"><span class="com">// network state evolves under propagation operator P</span></div>
+      <div class="equation-line">State<span class="com">(t+1)</span> = P<span class="com">(</span> State<span class="com">(t),</span> G<span class="com">,</span> noise<span class="com">,</span> intervention<span class="com"> )</span></div>
+      <div class="equation-line"> </div>
+      <div class="equation-line"><span class="com">// where P composes diffusion + decay + mutation</span></div>
+      <div class="equation-line">P = Diffuse<span class="com">(</span><span class="var">k</span><span class="com">)</span> ∘ Decay<span class="com">(</span><span class="var">λ</span><span class="com">)</span> ∘ Mutate<span class="com">(</span><span class="var">σ</span><span class="com">)</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 1: RELATIONSHIP GRAPH -->
+<section id="mod-graph">
+  <div class="section-inner">
+    <div class="section-spec"><span class="section-spec-dot"></span><span data-i18n="m1.spec">§02 · Module 01 — Relationship Graph Engine</span></div>
+    <h2 class="section-title" data-i18n="m1.title" data-i18n-html="true">Every actor is a <em>node</em>. Every relationship is a <em>typed, weighted edge</em>.</h2>
+    <p class="section-lede" data-i18n="m1.lede">Drag the trust, frequency, and authority weights to re-render the graph topology. Edge thickness = composite influence weight; node size = aggregated outgoing influence; color = sector.</p>
+
+    <div class="module">
+      <div class="module-head">
+        <div class="module-head-l"><strong data-i18n="m1.head">RELATIONSHIP GRAPH</strong> · directed · weighted · multiplex</div>
+        <div class="module-head-r">
+          <span>N=64</span>
+          <span>E=142</span>
+          <span class="live" data-i18n="m1.live">RECOMPUTING</span>
+        </div>
+      </div>
+      <div class="module-body">
+        <div class="module-canvas">
+          <svg viewBox="0 0 800 540" id="graph-svg" preserveAspectRatio="xMidYMid meet"></svg>
+        </div>
+        <div class="module-side">
+          <div>
+            <div class="side-block-title" data-i18n="m1.side.weights">EDGE WEIGHT MIXER</div>
+            <div class="side-controls">
+              <div class="ctrl">
+                <span class="ctrl-l" data-i18n="m1.w.trust">TRUST · α</span>
+                <span class="ctrl-v" id="w-trust-v">0.40</span>
+                <input type="range" id="w-trust" min="0" max="100" value="40" class="cyan">
+              </div>
+              <div class="ctrl">
+                <span class="ctrl-l" data-i18n="m1.w.auth">AUTHORITY · β</span>
+                <span class="ctrl-v" id="w-auth-v">0.35</span>
+                <input type="range" id="w-auth" min="0" max="100" value="35" class="gold">
+              </div>
+              <div class="ctrl">
+                <span class="ctrl-l" data-i18n="m1.w.freq">FREQUENCY · γ</span>
+                <span class="ctrl-v" id="w-freq-v">0.20</span>
+                <input type="range" id="w-freq" min="0" max="100" value="20" class="magenta">
+              </div>
+              <div class="ctrl">
+                <span class="ctrl-l" data-i18n="m1.w.pos">POSITION · δ</span>
+                <span class="ctrl-v" id="w-pos-v">0.05</span>
+                <input type="range" id="w-pos" min="0" max="100" value="5">
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="side-block-title" data-i18n="m1.side.filter">SECTOR FILTER</div>
+            <div class="btn-group" id="sector-filter">
+              <button class="active" data-sector="all" data-i18n="m1.sec.all">ALL</button>
+              <button data-sector="media" data-i18n="m1.sec.media">MEDIA</button>
+              <button data-sector="gov" data-i18n="m1.sec.gov">GOV</button>
+              <button data-sector="tech" data-i18n="m1.sec.tech">TECH</button>
+              <button data-sector="fin" data-i18n="m1.sec.fin">FIN</button>
+            </div>
+          </div>
+          <div>
+            <div class="side-block-title" data-i18n="m1.side.sel">SELECTED NODE</div>
+            <div id="graph-sel" style="font-family: var(--mono); font-size: 12px; color: var(--ink-dim);">
+              <div style="color: var(--ink); font-family: var(--serif); font-size: 22px; margin-bottom: 6px;" id="sel-name" data-i18n="m1.sel.placeholder">Click any node</div>
+              <div style="color: var(--ink-faint); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;" id="sel-meta">— SELECT —</div>
+              <div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); line-height: 1.6;" id="sel-stats"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 2: INFLUENCE SCORING -->
+<section id="mod-score">
+  <div class="section-inner">
+    <div class="section-spec"><span class="section-spec-dot"></span><span data-i18n="m2.spec">§03 · Module 02 — Influence Scoring System</span></div>
+    <h2 class="section-title" data-i18n="m2.title" data-i18n-html="true">Direct. Indirect. <em class="gold">Centrality.</em> Three coordinates of power.</h2>
+    <p class="section-lede" data-i18n="m2.lede">Influence is not a single number. The leaderboard ranks nodes by composite score, but each node has direct outflow (whom it speaks to), indirect cascade (whom those speak to), and topological position (eigenvector / betweenness). Toggle the metric to re-rank.</p>
+
+    <div class="module">
+      <div class="module-head">
+        <div class="module-head-l"><strong data-i18n="m2.head">INFLUENCE SCORING</strong> · dynamic · time-decayed</div>
+        <div class="module-head-r">
+          <span data-i18n="m2.window">WINDOW · 30D</span>
+          <span class="live" data-i18n="m2.recomp">RE-RANKING</span>
+        </div>
+      </div>
+      <div class="module-body">
+        <div class="module-canvas">
+          <svg viewBox="0 0 800 540" id="score-svg" preserveAspectRatio="xMidYMid meet"></svg>
+        </div>
+        <div class="module-side">
+          <div>
+            <div class="side-block-title" data-i18n="m2.side.metric">RANK BY METRIC</div>
+            <div class="btn-group" id="score-metric">
+              <button class="active" data-metric="composite" data-i18n="m2.m.comp">COMP</button>
+              <button data-metric="direct" data-i18n="m2.m.dir">DIRECT</button>
+              <button data-metric="indirect" data-i18n="m2.m.indir">INDIRECT</button>
+              <button data-metric="centrality" data-i18n="m2.m.cent">CENTRALITY</button>
+            </div>
+          </div>
+          <div>
+            <div class="side-block-title" data-i18n="m2.side.lb">TOP 10 INFLUENCERS</div>
+            <table class="lb-table" id="lb-table"></table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 3: PROPAGATION -->
+<section id="mod-prop">
+  <div class="section-inner">
+    <div class="section-spec"><span class="section-spec-dot"></span><span data-i18n="m3.spec">§04 · Module 03 — Information Propagation Simulator</span></div>
+    <h2 class="section-title" data-i18n="m3.title" data-i18n-html="true">Drop a claim. Watch it <em class="cyan">cascade, decay, and mutate</em>.</h2>
+    <p class="section-lede" data-i18n="m3.lede">Choose a seed node, set transmission rate (k), recovery rate (λ), and mutation noise (σ). The simulator runs an SIR-with-mutation model and animates the wavefront across the network. Track reach, speed, and how the message drifts from its origin.</p>
+
+    <div class="module">
+      <div class="module-head">
+        <div class="module-head-l"><strong data-i18n="m3.head">PROPAGATION SIM</strong> · SIR + mutation · 800 ticks/run</div>
+        <div class="module-head-r">
+          <span id="prop-tick">T = 0</span>
+          <span class="live" id="prop-status" data-i18n="m3.idle">IDLE</span>
+        </div>
+      </div>
+      <div class="module-body">
+        <div class="module-canvas">
+          <svg viewBox="0 0 800 540" id="prop-svg" preserveAspectRatio="xMidYMid meet"></svg>
+        </div>
+        <div class="module-side">
+          <div>
+            <div class="side-block-title" data-i18n="m3.side.params">PARAMETERS</div>
+            <div class="side-controls">
+              <div class="ctrl">
+                <span class="ctrl-l" data-i18n="m3.p.k">TRANSMISSION · k</span>
+                <span class="ctrl-v" id="p-k-v">0.32</span>
+                <input type="range" id="p-k" min="0" max="100" value="32">
+              </div>
+              <div class="ctrl">
+                <span class="ctrl-l" data-i18n="m3.p.l">DECAY · λ</span>
+                <span class="ctrl-v" id="p-l-v">0.08</span>
+                <input type="range" id="p-l" min="0" max="100" value="8" class="cyan">
+              </div>
+              <div class="ctrl">
+                <span class="ctrl-l" data-i18n="m3.p.s">MUTATION · σ</span>
+                <span class="ctrl-v" id="p-s-v">0.12</span>
+                <input type="range" id="p-s" min="0" max="100" value="12" class="magenta">
+              </div>
+              <div class="ctrl">
+                <span class="ctrl-l" data-i18n="m3.p.seed">SEED NODE</span>
+                <span class="ctrl-v" id="p-seed-v">N03</span>
+                <input type="range" id="p-seed" min="0" max="63" value="3" class="gold">
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="side-block-title" data-i18n="m3.side.live">LIVE METRICS</div>
+            <div class="prop-stats">
+              <div class="prop-stat"><div class="prop-stat-l" data-i18n="m3.s.reach">REACH</div><div class="prop-stat-v" id="prop-reach">0</div></div>
+              <div class="prop-stat"><div class="prop-stat-l" data-i18n="m3.s.speed">SPEED</div><div class="prop-stat-v" id="prop-speed">0.0</div></div>
+              <div class="prop-stat"><div class="prop-stat-l" data-i18n="m3.s.fid">FIDELITY</div><div class="prop-stat-v" id="prop-fid">100</div></div>
+            </div>
+            <div class="timeline" id="prop-timeline">
+              <svg viewBox="0 0 400 80" preserveAspectRatio="none" style="width:100%;height:100%"><path id="tl-path" d="" fill="none" stroke="#ff3a3a" stroke-width="1.5"/><path id="tl-fill" d="" fill="rgba(255,58,58,0.15)" stroke="none"/></svg>
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <button class="action-btn" id="prop-run" style="flex:1"><span data-i18n="m3.btn.run">RUN SIMULATION</span></button>
+              <button class="action-btn ghost" id="prop-reset"><span data-i18n="m3.btn.reset">RESET</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 4: NARRATIVE -->
+<section id="mod-narr">
+  <div class="section-inner">
+    <div class="section-spec"><span class="section-spec-dot"></span><span data-i18n="m4.spec">§05 · Module 04 — Narrative & Opinion Engine</span></div>
+    <h2 class="section-title" data-i18n="m4.title" data-i18n-html="true">Five competing <em class="magenta">narratives</em>. One population. Watch share-of-mind drift.</h2>
+    <p class="section-lede" data-i18n="m4.lede">Opinions are not static — they are an attractor landscape on the network. The engine runs a bounded-confidence model where each agent updates toward neighbors within tolerance, while narrative entrepreneurs inject new framings. Bars show real-time share. Click a narrative to amplify it.</p>
+
+    <div class="module">
+      <div class="module-head">
+        <div class="module-head-l"><strong data-i18n="m4.head">NARRATIVE ENGINE</strong> · Deffuant model · 5 framings</div>
+        <div class="module-head-r">
+          <span id="narr-tick">T = 0</span>
+          <span class="live" id="narr-status" data-i18n="m4.evolving">EVOLVING</span>
+        </div>
+      </div>
+      <div class="module-body">
+        <div class="module-canvas">
+          <svg viewBox="0 0 800 540" id="narr-svg" preserveAspectRatio="xMidYMid meet"></svg>
+        </div>
+        <div class="module-side">
+          <div>
+            <div class="side-block-title" data-i18n="m4.side.share">CURRENT SHARE-OF-MIND</div>
+            <div class="narrative-bars" id="narr-bars"></div>
+          </div>
+          <div>
+            <div class="side-block-title" data-i18n="m4.side.tol">PARAMETERS</div>
+            <div class="side-controls">
+              <div class="ctrl">
+                <span class="ctrl-l" data-i18n="m4.tol">TOLERANCE · ε</span>
+                <span class="ctrl-v" id="n-tol-v">0.30</span>
+                <input type="range" id="n-tol" min="5" max="80" value="30" class="magenta">
+              </div>
+              <div class="ctrl">
+                <span class="ctrl-l" data-i18n="m4.conf">CONFORMITY · μ</span>
+                <span class="ctrl-v" id="n-conf-v">0.40</span>
+                <input type="range" id="n-conf" min="0" max="100" value="40">
+              </div>
+            </div>
+            <div style="display: flex; gap: 8px; margin-top: 14px;">
+              <button class="action-btn" id="narr-run" style="flex:1"><span data-i18n="m4.btn">EVOLVE 50 STEPS</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 5: POWER STRUCTURE -->
+<section id="mod-power">
+  <div class="section-inner">
+    <div class="section-spec"><span class="section-spec-dot"></span><span data-i18n="m5.spec">§06 · Module 05 — Power Structure Analyzer</span></div>
+    <h2 class="section-title" data-i18n="m5.title" data-i18n-html="true">Hidden leaders. Tight clusters. <em>Bottlenecks</em>.</h2>
+    <p class="section-lede" data-i18n="m5.lede">Run a structural sweep across the live graph: k-core decomposition for backbone density, community detection for clusters, and betweenness centrality for the bottleneck nodes that — if removed — would partition the network.</p>
+
+    <div class="module">
+      <div class="module-head">
+        <div class="module-head-l"><strong data-i18n="m5.head">POWER ANALYZER</strong> · k-core · Louvain · betweenness</div>
+        <div class="module-head-r">
+          <span class="live" data-i18n="m5.scan">DEEP SCAN COMPLETE</span>
+        </div>
+      </div>
+      <div class="module-body">
+        <div class="module-canvas">
+          <svg viewBox="0 0 800 540" id="power-svg" preserveAspectRatio="xMidYMid meet"></svg>
+        </div>
+        <div class="module-side">
+          <div>
+            <div class="side-block-title" data-i18n="m5.side.findings">DETECTED STRUCTURES</div>
+            <div class="power-findings" id="power-findings"></div>
+          </div>
+          <div>
+            <div class="side-block-title" data-i18n="m5.side.view">VIEW MODE</div>
+            <div class="btn-group" id="power-view">
+              <button class="active" data-view="kcore" data-i18n="m5.v.kcore">K-CORE</button>
+              <button data-view="cluster" data-i18n="m5.v.cluster">CLUSTERS</button>
+              <button data-view="bottle" data-i18n="m5.v.bottle">BOTTLENECKS</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 6: STRATEGY -->
+<section id="mod-strat">
+  <div class="section-inner">
+    <div class="section-spec"><span class="section-spec-dot"></span><span data-i18n="m6.spec">§07 · Module 06 — Strategy Simulator</span></div>
+    <h2 class="section-title" data-i18n="m6.title" data-i18n-html="true">Pick a goal. The system <em class="gold">backsolves</em> the optimal play.</h2>
+    <p class="section-lede" data-i18n="m6.lede">Strategy is search over interventions. Choose an objective; the simulator scans seed-set choices, message timings, and edge re-weightings, and surfaces the play that maximizes expected reach (or minimizes time-to-saturation, depending on the goal).</p>
+
+    <div class="strat-goals" id="strat-goals"></div>
+
+    <div class="strat-output">
+      <div class="strat-output-h" data-i18n="m6.out.h">RECOMMENDED PLAY · CONFIDENCE 0.83</div>
+      <div id="strat-steps"></div>
+    </div>
+  </div>
+</section>
+
+<!-- AI LAYER -->
+<section class="ai-section">
+  <div class="section-inner">
+    <div class="section-spec"><span class="section-spec-dot"></span><span data-i18n="ai.spec">§08 · AI Layer — Network Analyst</span></div>
+    <h2 class="section-title" data-i18n="ai.title" data-i18n-html="true">An <em>analyst</em> that reads the graph in real time.</h2>
+    <p class="section-lede" data-i18n="ai.lede">The AI layer doesn't generate posts. It generates insight. It watches the network state, identifies anomalies, predicts where a cascade will go next, and explains why in plain language.</p>
+
+    <div class="ai-grid">
+      <div class="ai-card">
+        <div class="ai-card-h" data-i18n="ai.c1.h">PATTERN DETECTED · 12s AGO</div>
+        <p class="ai-card-text" id="ai-c1-text" data-i18n="ai.c1.t">Cluster C-04 (Tech sector) is forming an unusually tight subgraph — average pairwise trust is up 38% over the 7-day baseline. This is the structural precursor to coordinated messaging. Expect a unified narrative within ~48 hours.</p>
+        <div class="ai-card-meta" data-i18n="ai.c1.m">SIGNAL · TRUST DENSITY ANOMALY · CONFIDENCE 0.79</div>
+      </div>
+      <div class="ai-card">
+        <div class="ai-card-h" data-i18n="ai.c2.h">SPREAD FORECAST · UPDATED 4s AGO</div>
+        <p class="ai-card-text" id="ai-c2-text" data-i18n="ai.c2.t">If you seed at node N17 with the current message, expected reach is 412 of 512 nodes within 38 ticks. The bottleneck is N09 — its rejection caps your saturation at 71%. To break the cap, pre-condition N09 via N04, which holds 0.81 trust toward it.</p>
+        <div class="ai-card-meta" data-i18n="ai.c2.m">RECOMMENDATION · 2-STAGE SEED · ROI +29%</div>
+      </div>
+      <div class="ai-card">
+        <div class="ai-card-h" data-i18n="ai.c3.h">NARRATIVE COLLISION · LIVE</div>
+        <p class="ai-card-text" id="ai-c3-text" data-i18n="ai.c3.t">Narratives N-02 and N-04 are converging on the same audience (~22% overlap) but propose mutually exclusive framings. Expected outcome by T+30: one collapses, the other captures both pools. Current win-probability for N-04: 0.62.</p>
+        <div class="ai-card-meta" data-i18n="ai.c3.m">DYNAMIC · OPINION-ATTRACTOR ANALYSIS</div>
+      </div>
+      <div class="ai-card">
+        <div class="ai-card-h" data-i18n="ai.c4.h">HIDDEN POWER · DETECTED</div>
+        <p class="ai-card-text" id="ai-c4-text" data-i18n="ai.c4.t">Node N42 is not in the visible top 10 by direct influence, but its eigenvector centrality is 4th-highest in the system. Translation: it influences influencers. Removing N42 fragments two coalitions that currently appear unified.</p>
+        <div class="ai-card-meta" data-i18n="ai.c4.m">INSIGHT · EIGENVECTOR-RANK GAP · CONFIDENCE 0.84</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MANIFESTO -->
+<section class="manifesto" id="manifesto">
+  <div class="manifesto-inner">
+    <div class="manifesto-spec" data-i18n="man.spec">§09 · Closing Doctrine</div>
+    <p class="manifesto-text" data-i18n="man.text" data-i18n-html="true">The next decade of digital power will not belong to those with the loudest channel. It will belong to those who can <em>read</em> the network, <em class="gold">simulate</em> what it does next, and <em>intervene</em> at the point of maximum leverage.</p>
+    <div class="manifesto-spec" style="margin-top: 48px;" data-i18n="man.signoff">— INFLUENCE OS · OPEN PROTOTYPE · GEWENBO 2026</div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-left">
+      <strong>INFLUENCE OS</strong> · v0.1 PROTOTYPE<br>
+      <span data-i18n="footer.tag">A system for mapping, measuring, and simulating influence · 影响力操作系统</span><br>
+      © 2026 GEWENBO · <a href="https://psyverse.fun" style="color:var(--red)">PSYVERSE.FUN</a>
+    </div>
+    <div class="footer-right">
+      <span data-i18n="footer.cta">Part of the </span><a href="https://psyverse.fun">Psyverse</a> portfolio.
+    </div>
+  </div>
+</footer>
+
+<!-- Analytics -->
+<script src="https://analytics-dashboard-two-blue.vercel.app/tracker.js" defer></script>
+
+<script>
+// =================================================================
+// I18N
+// =================================================================
+const I18N = {
+  en: {
+    "bar.tag": "Influence OS · v0.1",
+    "bar.status": "SIM ACTIVE",
+    "nav.graph": "Graph", "nav.score": "Score", "nav.prop": "Propagation",
+    "nav.narr": "Narrative", "nav.power": "Power", "nav.strat": "Strategy",
+    "hero.spec": "Operational Doctrine · Live Simulation · v0.1",
+    "hero.title": "Society is a <em>network</em>. Influence is its <em>physics</em>.",
+    "hero.sub": "Influence OS treats human society as a dynamic network where every relationship has weight, direction, and propagation speed. Six instrumented modules — graph, scoring, propagation, narrative, power, strategy — let you map who matters, measure how much, and simulate what happens next.",
+    "hero.stat.nodes": "NODES TRACKED", "hero.stat.edges": "DIRECTED EDGES",
+    "hero.stat.clusters": "CLUSTERS DETECTED", "hero.stat.amp": "PEAK AMPLIFICATION",
+    "hero.cta1": "Enter the system", "hero.cta2": "Read the thesis",
+
+    "thesis.spec": "§01 · Thesis",
+    "thesis.title": "A feed shows you posts. <em>Influence OS</em> shows you <em class=\"gold\">power</em>.",
+    "thesis.lede": "Most digital tools surface content. Influence OS surfaces structure: who actually moves opinion, how fast a claim mutates as it spreads, where the bottlenecks of attention sit, and which seven nodes — if you removed them — would collapse a coalition. It is not a social network. It is a microscope and a wind tunnel for the social field.",
+    "thesis.c1.t": "SURFACE LAYER",
+    "thesis.c1.h": "What feeds show",
+    "thesis.c1.p": "Posts, likes, follower counts. A flat ranking by recency and engagement. You see the foam, never the current. The actual structure of who-influences-whom remains invisible — and that's exactly the structure that decides what you see next.",
+    "thesis.c2.t": "SYSTEM LAYER",
+    "thesis.c2.h": "What Influence OS shows",
+    "thesis.c2.p": "A weighted, directed graph with trust, frequency, authority on every edge. Centrality metrics on every node. A propagation engine that simulates how an idea flows from any seed across any topology. The structure is the product.",
+    "eq.tag": "SYSTEM MODEL · CORE EQUATIONS",
+
+    "m1.spec": "§02 · Module 01 — Relationship Graph Engine",
+    "m1.title": "Every actor is a <em>node</em>. Every relationship is a <em>typed, weighted edge</em>.",
+    "m1.lede": "Drag the trust, frequency, and authority weights to re-render the graph topology. Edge thickness = composite influence weight; node size = aggregated outgoing influence; color = sector.",
+    "m1.head": "RELATIONSHIP GRAPH", "m1.live": "RECOMPUTING",
+    "m1.side.weights": "EDGE WEIGHT MIXER",
+    "m1.w.trust": "TRUST · α", "m1.w.auth": "AUTHORITY · β",
+    "m1.w.freq": "FREQUENCY · γ", "m1.w.pos": "POSITION · δ",
+    "m1.side.filter": "SECTOR FILTER",
+    "m1.sec.all": "ALL", "m1.sec.media": "MEDIA", "m1.sec.gov": "GOV",
+    "m1.sec.tech": "TECH", "m1.sec.fin": "FIN",
+    "m1.side.sel": "SELECTED NODE",
+    "m1.sel.placeholder": "Click any node",
+
+    "m2.spec": "§03 · Module 02 — Influence Scoring System",
+    "m2.title": "Direct. Indirect. <em class=\"gold\">Centrality.</em> Three coordinates of power.",
+    "m2.lede": "Influence is not a single number. The leaderboard ranks nodes by composite score, but each node has direct outflow (whom it speaks to), indirect cascade (whom those speak to), and topological position (eigenvector / betweenness). Toggle the metric to re-rank.",
+    "m2.head": "INFLUENCE SCORING", "m2.window": "WINDOW · 30D", "m2.recomp": "RE-RANKING",
+    "m2.side.metric": "RANK BY METRIC",
+    "m2.m.comp": "COMP", "m2.m.dir": "DIRECT", "m2.m.indir": "INDIRECT", "m2.m.cent": "CENTRALITY",
+    "m2.side.lb": "TOP 10 INFLUENCERS",
+
+    "m3.spec": "§04 · Module 03 — Information Propagation Simulator",
+    "m3.title": "Drop a claim. Watch it <em class=\"cyan\">cascade, decay, and mutate</em>.",
+    "m3.lede": "Choose a seed node, set transmission rate (k), recovery rate (λ), and mutation noise (σ). The simulator runs an SIR-with-mutation model and animates the wavefront across the network. Track reach, speed, and how the message drifts from its origin.",
+    "m3.head": "PROPAGATION SIM", "m3.idle": "IDLE",
+    "m3.side.params": "PARAMETERS",
+    "m3.p.k": "TRANSMISSION · k", "m3.p.l": "DECAY · λ", "m3.p.s": "MUTATION · σ", "m3.p.seed": "SEED NODE",
+    "m3.side.live": "LIVE METRICS",
+    "m3.s.reach": "REACH", "m3.s.speed": "SPEED", "m3.s.fid": "FIDELITY %",
+    "m3.btn.run": "RUN SIMULATION", "m3.btn.reset": "RESET",
+
+    "m4.spec": "§05 · Module 04 — Narrative & Opinion Engine",
+    "m4.title": "Five competing <em class=\"magenta\">narratives</em>. One population. Watch share-of-mind drift.",
+    "m4.lede": "Opinions are not static — they are an attractor landscape on the network. The engine runs a bounded-confidence model where each agent updates toward neighbors within tolerance, while narrative entrepreneurs inject new framings. Bars show real-time share. Click a narrative to amplify it.",
+    "m4.head": "NARRATIVE ENGINE", "m4.evolving": "EVOLVING",
+    "m4.side.share": "CURRENT SHARE-OF-MIND",
+    "m4.side.tol": "PARAMETERS",
+    "m4.tol": "TOLERANCE · ε", "m4.conf": "CONFORMITY · μ",
+    "m4.btn": "EVOLVE 50 STEPS",
+
+    "m5.spec": "§06 · Module 05 — Power Structure Analyzer",
+    "m5.title": "Hidden leaders. Tight clusters. <em>Bottlenecks</em>.",
+    "m5.lede": "Run a structural sweep across the live graph: k-core decomposition for backbone density, community detection for clusters, and betweenness centrality for the bottleneck nodes that — if removed — would partition the network.",
+    "m5.head": "POWER ANALYZER", "m5.scan": "DEEP SCAN COMPLETE",
+    "m5.side.findings": "DETECTED STRUCTURES", "m5.side.view": "VIEW MODE",
+    "m5.v.kcore": "K-CORE", "m5.v.cluster": "CLUSTERS", "m5.v.bottle": "BOTTLENECKS",
+
+    "m6.spec": "§07 · Module 06 — Strategy Simulator",
+    "m6.title": "Pick a goal. The system <em class=\"gold\">backsolves</em> the optimal play.",
+    "m6.lede": "Strategy is search over interventions. Choose an objective; the simulator scans seed-set choices, message timings, and edge re-weightings, and surfaces the play that maximizes expected reach (or minimizes time-to-saturation, depending on the goal).",
+    "m6.out.h": "RECOMMENDED PLAY · CONFIDENCE 0.83",
+
+    "ai.spec": "§08 · AI Layer — Network Analyst",
+    "ai.title": "An <em>analyst</em> that reads the graph in real time.",
+    "ai.lede": "The AI layer doesn't generate posts. It generates insight. It watches the network state, identifies anomalies, predicts where a cascade will go next, and explains why in plain language.",
+    "ai.c1.h": "PATTERN DETECTED · 12s AGO",
+    "ai.c1.t": "Cluster C-04 (Tech sector) is forming an unusually tight subgraph — average pairwise trust is up 38% over the 7-day baseline. This is the structural precursor to coordinated messaging. Expect a unified narrative within ~48 hours.",
+    "ai.c1.m": "SIGNAL · TRUST DENSITY ANOMALY · CONFIDENCE 0.79",
+    "ai.c2.h": "SPREAD FORECAST · UPDATED 4s AGO",
+    "ai.c2.t": "If you seed at node N17 with the current message, expected reach is 412 of 512 nodes within 38 ticks. The bottleneck is N09 — its rejection caps your saturation at 71%. To break the cap, pre-condition N09 via N04, which holds 0.81 trust toward it.",
+    "ai.c2.m": "RECOMMENDATION · 2-STAGE SEED · ROI +29%",
+    "ai.c3.h": "NARRATIVE COLLISION · LIVE",
+    "ai.c3.t": "Narratives N-02 and N-04 are converging on the same audience (~22% overlap) but propose mutually exclusive framings. Expected outcome by T+30: one collapses, the other captures both pools. Current win-probability for N-04: 0.62.",
+    "ai.c3.m": "DYNAMIC · OPINION-ATTRACTOR ANALYSIS",
+    "ai.c4.h": "HIDDEN POWER · DETECTED",
+    "ai.c4.t": "Node N42 is not in the visible top 10 by direct influence, but its eigenvector centrality is 4th-highest in the system. Translation: it influences influencers. Removing N42 fragments two coalitions that currently appear unified.",
+    "ai.c4.m": "INSIGHT · EIGENVECTOR-RANK GAP · CONFIDENCE 0.84",
+
+    "man.spec": "§09 · Closing Doctrine",
+    "man.text": "The next decade of digital power will not belong to those with the loudest channel. It will belong to those who can <em>read</em> the network, <em class=\"gold\">simulate</em> what it does next, and <em>intervene</em> at the point of maximum leverage.",
+    "man.signoff": "— INFLUENCE OS · OPEN PROTOTYPE · GEWENBO 2026",
+
+    "footer.tag": "A system for mapping, measuring, and simulating influence · 影响力操作系统",
+    "footer.cta": "Part of the "
+  },
+  zh: {
+    "bar.tag": "影响力操作系统 · v0.1",
+    "bar.status": "模拟运行中",
+    "nav.graph": "图谱", "nav.score": "评分", "nav.prop": "传播",
+    "nav.narr": "叙事", "nav.power": "权力", "nav.strat": "策略",
+    "hero.spec": "操作纲领 · 实时模拟 · v0.1",
+    "hero.title": "社会是一张<em>网络</em>。影响力是它的<em>物理学</em>。",
+    "hero.sub": "影响力操作系统把人类社会视为一张动态网络——每段关系都有权重、方向与传播速度。六个被仪表化的模块：图谱、评分、传播、叙事、权力、策略，让你看清谁在起作用、起作用有多大、下一步会发生什么。",
+    "hero.stat.nodes": "节点总数", "hero.stat.edges": "有向边",
+    "hero.stat.clusters": "侦测到的簇", "hero.stat.amp": "峰值放大倍数",
+    "hero.cta1": "进入系统", "hero.cta2": "阅读纲领",
+
+    "thesis.spec": "§01 · 纲领",
+    "thesis.title": "信息流让你看见<em>帖子</em>。<em>影响力操作系统</em>让你看见<em class=\"gold\">权力</em>。",
+    "thesis.lede": "大多数数字工具呈现的是内容。影响力操作系统呈现的是结构：到底是谁在推动舆论、一个论断在传播中是如何变形的、注意力的瓶颈在哪里、移除哪七个节点就能让一个联盟瓦解。这不是社交网络。这是社会场的显微镜，也是它的风洞。",
+    "thesis.c1.t": "表层",
+    "thesis.c1.h": "信息流给你看的",
+    "thesis.c1.p": "帖子、点赞、粉丝数。按时间和互动量排出的扁平列表。你看见的是泡沫，从没看见水流。谁在影响谁的真实结构始终隐形——而正是这种结构在决定你接下来看到什么。",
+    "thesis.c2.t": "系统层",
+    "thesis.c2.h": "影响力操作系统给你看的",
+    "thesis.c2.p": "一张带权有向图，每条边都标着信任、频率与权威。每个节点都有中心度指标。一台传播引擎可以从任意种子出发，在任意拓扑上模拟一个想法如何流动。结构本身就是产品。",
+    "eq.tag": "系统模型 · 核心方程",
+
+    "m1.spec": "§02 · 模块01 — 关系图谱引擎",
+    "m1.title": "每个角色是一个<em>节点</em>。每段关系是一条<em>带类型、带权重的边</em>。",
+    "m1.lede": "拖动信任、频率与权威的权重，重新渲染图谱拓扑。边的粗细 = 综合影响权重；节点大小 = 聚合后的对外影响力；颜色 = 行业。",
+    "m1.head": "关系图谱", "m1.live": "重新计算中",
+    "m1.side.weights": "边权重混合器",
+    "m1.w.trust": "信任 · α", "m1.w.auth": "权威 · β",
+    "m1.w.freq": "频率 · γ", "m1.w.pos": "位置 · δ",
+    "m1.side.filter": "行业筛选",
+    "m1.sec.all": "全部", "m1.sec.media": "媒体", "m1.sec.gov": "政府",
+    "m1.sec.tech": "科技", "m1.sec.fin": "金融",
+    "m1.side.sel": "已选节点",
+    "m1.sel.placeholder": "点击任意节点",
+
+    "m2.spec": "§03 · 模块02 — 影响力评分系统",
+    "m2.title": "直接。间接。<em class=\"gold\">中心度。</em>权力的三个坐标。",
+    "m2.lede": "影响力不是一个数字。排行榜按综合分排名，但每个节点都有：直接对外影响（它向谁说话）、间接级联（被影响者再去影响谁）、拓扑位置（特征向量 / 介数中心度）。切换指标即可重排。",
+    "m2.head": "影响力评分", "m2.window": "时间窗 · 30天", "m2.recomp": "重排中",
+    "m2.side.metric": "按指标排名",
+    "m2.m.comp": "综合", "m2.m.dir": "直接", "m2.m.indir": "间接", "m2.m.cent": "中心度",
+    "m2.side.lb": "影响力 TOP 10",
+
+    "m3.spec": "§04 · 模块03 — 信息传播模拟器",
+    "m3.title": "丢下一个论断。看它<em class=\"cyan\">级联、衰减、变异</em>。",
+    "m3.lede": "选定一个种子节点，设置传播率（k）、衰减率（λ）和变异噪声（σ）。模拟器运行带变异的 SIR 模型，把波前在网络中可视化。同时追踪触达、速度，以及消息相对原始版本的漂移。",
+    "m3.head": "传播模拟", "m3.idle": "待命",
+    "m3.side.params": "参数",
+    "m3.p.k": "传播率 · k", "m3.p.l": "衰减率 · λ", "m3.p.s": "变异度 · σ", "m3.p.seed": "种子节点",
+    "m3.side.live": "实时指标",
+    "m3.s.reach": "触达", "m3.s.speed": "速度", "m3.s.fid": "保真%",
+    "m3.btn.run": "运行模拟", "m3.btn.reset": "重置",
+
+    "m4.spec": "§05 · 模块04 — 叙事与舆论引擎",
+    "m4.title": "五种<em class=\"magenta\">叙事</em>互相竞争。同一群人。看心智份额漂移。",
+    "m4.lede": "舆论不是静态的——它是网络上的吸引子地形。引擎运行一个有界信任模型：每个智能体只向容差内的邻居更新，而叙事经营者持续注入新的框架。条形显示实时份额，点击叙事可放大它。",
+    "m4.head": "叙事引擎", "m4.evolving": "演化中",
+    "m4.side.share": "当前心智份额",
+    "m4.side.tol": "参数",
+    "m4.tol": "容差 · ε", "m4.conf": "从众 · μ",
+    "m4.btn": "演化 50 步",
+
+    "m5.spec": "§06 · 模块05 — 权力结构分析器",
+    "m5.title": "隐性领袖。紧密团簇。<em>瓶颈</em>。",
+    "m5.lede": "对实时图谱做一次结构性扫描：用 k-核分解找出骨架密度，用社区检测找出团簇，用介数中心度找出瓶颈节点——把它们移除，整张网络就会被切开。",
+    "m5.head": "权力分析器", "m5.scan": "深度扫描完成",
+    "m5.side.findings": "侦测到的结构", "m5.side.view": "视图模式",
+    "m5.v.kcore": "K-核", "m5.v.cluster": "团簇", "m5.v.bottle": "瓶颈",
+
+    "m6.spec": "§07 · 模块06 — 策略模拟器",
+    "m6.title": "选定目标。系统反推出<em class=\"gold\">最优策略</em>。",
+    "m6.lede": "策略就是在干预空间里搜索。给定目标后，模拟器扫描种子集、消息时机与边权重重置方案，输出能最大化预期触达（或按目标最小化饱和时间）的那一招。",
+    "m6.out.h": "推荐策略 · 置信度 0.83",
+
+    "ai.spec": "§08 · AI 层 — 网络分析师",
+    "ai.title": "一个能<em>实时</em>读懂图谱的<em>分析师</em>。",
+    "ai.lede": "AI 层不生成帖子。它生成洞察。它持续观察网络状态、识别异常、预测下一波级联会去到哪里，并用人话解释为什么。",
+    "ai.c1.h": "侦测到模式 · 12秒前",
+    "ai.c1.t": "团簇 C-04（科技板块）正在形成异常紧密的子图——两两信任均值较7日基线上升 38%。这是协调一致的发声前的结构性征兆。预计 ~48 小时内会出现统一叙事。",
+    "ai.c1.m": "信号 · 信任密度异常 · 置信度 0.79",
+    "ai.c2.h": "传播预测 · 4秒前更新",
+    "ai.c2.t": "若以当前消息从节点 N17 启动，预计 38 个时间步内可触达 512 中的 412 个节点。瓶颈是 N09——它的拒绝把饱和度封在 71%。要突破这个上限，请先经由 N04 对 N09 做预条件，N04 对它持有 0.81 的信任。",
+    "ai.c2.m": "建议 · 两阶段播种 · ROI +29%",
+    "ai.c3.h": "叙事冲撞 · 实时",
+    "ai.c3.t": "叙事 N-02 与 N-04 正在向同一群受众收敛（重叠约 22%），但提出的框架互相排斥。T+30 时点的预期结局：一方崩溃，另一方接管两边的池子。当前 N-04 胜出概率：0.62。",
+    "ai.c3.m": "动态 · 舆论吸引子分析",
+    "ai.c4.h": "侦测到隐性权力",
+    "ai.c4.t": "节点 N42 不在直接影响力 Top 10，但其特征向量中心度全系统第 4 高。换句话说：它影响的是其他影响者。移除 N42 会让两个看起来统一的联盟立刻碎裂。",
+    "ai.c4.m": "洞察 · 特征向量-排名差 · 置信度 0.84",
+
+    "man.spec": "§09 · 收尾纲领",
+    "man.text": "下一个十年的数字权力，不会属于嗓门最大的那家渠道。它会属于那些能<em>读懂</em>网络、能<em class=\"gold\">模拟</em>它接下来怎么走、并能在<em>最大杠杆点</em>上出手的人。",
+    "man.signoff": "— 影响力操作系统 · 开放原型 · GEWENBO 2026",
+
+    "footer.tag": "用以映射、度量与模拟影响力的系统 · Influence OS",
+    "footer.cta": "属于 "
+  }
+};
+
+let currentLang = 'en';
+
+function applyLang(lang) {
+  currentLang = lang;
+  document.documentElement.lang = (lang === 'zh' ? 'zh-CN' : 'en');
+  document.documentElement.setAttribute('data-lang', lang);
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    const isHtml = el.getAttribute('data-i18n-html') === 'true';
+    const text = (I18N[lang] && I18N[lang][key]) || I18N.en[key] || '';
+    if (isHtml) el.innerHTML = text;
+    else el.textContent = text;
+  });
+  document.querySelectorAll('[data-lang-btn]').forEach(b => {
+    b.classList.toggle('active', b.getAttribute('data-lang-btn') === lang);
+  });
+  // Re-render dynamic content
+  if (window._renderLB) window._renderLB();
+  if (window._renderNarr) window._renderNarr();
+  if (window._renderStrat) window._renderStrat();
+  if (window._renderFindings) window._renderFindings();
+  if (window._refreshGraphSel) window._refreshGraphSel();
+}
+
+document.querySelectorAll('[data-lang-btn]').forEach(b => {
+  b.addEventListener('click', () => applyLang(b.getAttribute('data-lang-btn')));
+});
+
+// =================================================================
+// SHARED RNG (deterministic seed)
+// =================================================================
+function mulberry32(seed) {
+  return function() {
+    let t = seed += 0x6D2B79F5;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+// =================================================================
+// HERO LIVE ANIMATION
+// =================================================================
+(function heroAnim() {
+  const svg = document.getElementById('hero-svg');
+  const W = 460, H = 460;
+  const N = 64;
+  const rng = mulberry32(11);
+  const nodes = [];
+  for (let i = 0; i < N; i++) {
+    const ring = i === 0 ? 0 : (i < 8 ? 1 : (i < 24 ? 2 : 3));
+    const ringR = ring === 0 ? 0 : (ring === 1 ? 70 : (ring === 2 ? 140 : 200));
+    const angle = rng() * Math.PI * 2;
+    nodes.push({
+      x: W/2 + Math.cos(angle) * ringR + (rng() - 0.5) * 30,
+      y: H/2 + Math.sin(angle) * ringR + (rng() - 0.5) * 30,
+      r: ring === 0 ? 8 : (ring === 1 ? 5 : (ring === 2 ? 3.5 : 2.5)),
+      activated: ring === 0,
+      activateTime: ring === 0 ? 0 : null
+    });
+  }
+  // Edges: each node connects to 2-3 closer-to-center nodes
+  const edges = [];
+  for (let i = 1; i < N; i++) {
+    const candidates = nodes
+      .map((n, j) => ({j, d: Math.hypot(n.x - nodes[i].x, n.y - nodes[i].y)}))
+      .filter(c => c.j !== i && nodes[c.j].r >= nodes[i].r)
+      .sort((a, b) => a.d - b.d)
+      .slice(0, 3);
+    candidates.forEach(c => {
+      if (rng() < 0.7) edges.push([c.j, i]);
+    });
+  }
+
+  let tick = 0;
+  function frame() {
+    tick++;
+    // Activate next batch every 12 frames
+    if (tick % 12 === 0) {
+      const inactive = nodes.map((n, i) => i).filter(i => !nodes[i].activated);
+      if (inactive.length > 0) {
+        // Pick one connected to an activated node
+        const activated = nodes.map((n, i) => i).filter(i => nodes[i].activated);
+        const reachable = inactive.filter(i =>
+          edges.some(([a, b]) =>
+            (a === i && activated.includes(b)) ||
+            (b === i && activated.includes(a))
+          )
+        );
+        if (reachable.length > 0) {
+          const next = reachable[Math.floor(rng() * reachable.length)];
+          nodes[next].activated = true;
+          nodes[next].activateTime = tick;
+        }
+      } else {
+        // Reset
+        nodes.forEach((n, i) => { n.activated = (i === 0); n.activateTime = (i === 0 ? tick : null); });
+      }
+    }
+
+    let html = '';
+    edges.forEach(([a, b]) => {
+      const na = nodes[a], nb = nodes[b];
+      const both = na.activated && nb.activated;
+      html += `<line x1="${na.x}" y1="${na.y}" x2="${nb.x}" y2="${nb.y}" stroke="${both ? '#ff3a3a' : '#262b3d'}" stroke-width="${both ? 0.7 : 0.4}" opacity="${both ? 0.7 : 0.5}"/>`;
+    });
+    nodes.forEach((n, i) => {
+      const age = n.activateTime !== null ? tick - n.activateTime : -1;
+      const fresh = age >= 0 && age < 18;
+      const color = i === 0 ? '#e6b94d' : (n.activated ? '#ff3a3a' : '#262b3d');
+      html += `<circle cx="${n.x}" cy="${n.y}" r="${n.r + (fresh ? Math.max(0, 4 - age/4) : 0)}" fill="${color}" opacity="${n.activated ? 1 : 0.5}"/>`;
+      if (fresh) {
+        const r = 4 + age * 1.8;
+        html += `<circle cx="${n.x}" cy="${n.y}" r="${r}" fill="none" stroke="#ff3a3a" stroke-width="0.5" opacity="${Math.max(0, 0.6 - age / 18)}"/>`;
+      }
+    });
+    svg.innerHTML = html;
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+
+// =================================================================
+// CORE NETWORK DATA (shared across modules)
+// =================================================================
+const SECTORS = ['media', 'gov', 'tech', 'fin', 'civ'];
+const SECTOR_COLORS = {
+  media: '#ff3a3a', gov: '#e6b94d', tech: '#3ad6e6',
+  fin: '#d946ef', civ: '#9aa0b0'
+};
+const SECTOR_NAMES = {
+  media: { en: 'Media', zh: '媒体' },
+  gov:   { en: 'Gov',   zh: '政府' },
+  tech:  { en: 'Tech',  zh: '科技' },
+  fin:   { en: 'Fin',   zh: '金融' },
+  civ:   { en: 'Civic', zh: '公民' }
+};
+
+function buildNetwork() {
+  const rng = mulberry32(42);
+  const N = 64;
+  const nodes = [];
+  // Curated names
+  const NAMES = [
+    {en:'C. Reuter', zh:'路透·C', s:'media'}, {en:'M. Vex', zh:'维克斯·M', s:'media'},
+    {en:'A. Olen', zh:'奥伦·A', s:'media'}, {en:'D. Karis', zh:'卡里斯·D', s:'media'},
+    {en:'J. Polin', zh:'波林·J', s:'media'}, {en:'L. Mira', zh:'米拉·L', s:'media'},
+    {en:'Senator R. Vance', zh:'万斯参议员', s:'gov'}, {en:'Min. K. Tyrell', zh:'蒂瑞尔部长', s:'gov'},
+    {en:'Gov. P. Stein', zh:'斯坦因州长', s:'gov'}, {en:'Amb. H. Quill', zh:'奎尔大使', s:'gov'},
+    {en:'Sec. M. Voss', zh:'沃斯部长', s:'gov'}, {en:'Mayor T. Hale', zh:'黑尔市长', s:'gov'},
+    {en:'CEO N. Atlas', zh:'阿特拉斯·N', s:'tech'}, {en:'CTO S. Park', zh:'朴·S', s:'tech'},
+    {en:'F. Engineer Z. Voss', zh:'沃斯·Z工程师', s:'tech'}, {en:'CEO B. Halberd', zh:'霍尔伯德·B', s:'tech'},
+    {en:'VP R. Sterne', zh:'斯特恩·R', s:'tech'}, {en:'Founder Y. Ito', zh:'伊藤·Y创始人', s:'tech'},
+    {en:'Mgr P. Roe', zh:'罗·P经理', s:'fin'}, {en:'Quant J. Kells', zh:'凯尔斯·J量化', s:'fin'},
+    {en:'Trader S. Linus', zh:'利努斯·S交易员', s:'fin'}, {en:'CIO E. Marx', zh:'马克斯·E首席投资', s:'fin'},
+    {en:'PM R. Yi', zh:'伊·R基金经理', s:'fin'}, {en:'CEO Q. Frey', zh:'弗雷·Q', s:'fin'},
+    {en:'Org. T. Solis', zh:'索利斯·T组织者', s:'civ'}, {en:'Activist L. Drake', zh:'德雷克·L活动家', s:'civ'},
+    {en:'Author K. Ren', zh:'任·K作家', s:'civ'}, {en:'Prof. H. Mwangi', zh:'姆万吉教授', s:'civ'},
+    {en:'Editor J. Bell', zh:'贝尔·J编辑', s:'civ'}, {en:'Researcher F. Ng', zh:'吴·F研究员', s:'civ'}
+  ];
+  for (let i = 0; i < N; i++) {
+    const baseTpl = NAMES[i % NAMES.length];
+    nodes.push({
+      id: i,
+      label: `N${String(i).padStart(2, '0')}`,
+      name: { en: baseTpl.en, zh: baseTpl.zh },
+      sector: baseTpl.s,
+      trust: rng() * 0.6 + 0.3,
+      authority: rng() * 0.8 + 0.15,
+      frequency: rng() * 0.7 + 0.2,
+      x: 0, y: 0, vx: 0, vy: 0
+    });
+  }
+  // Edges: preferential attachment with sector affinity
+  const edges = [];
+  const edgeSet = new Set();
+  for (let i = 1; i < N; i++) {
+    const targets = Math.floor(rng() * 3) + 2;
+    for (let t = 0; t < targets; t++) {
+      let j;
+      let attempt = 0;
+      do {
+        // Bias toward earlier (more central) nodes & same sector
+        const r = rng();
+        const sameSector = nodes.map((n, k) => k).filter(k => k !== i && nodes[k].sector === nodes[i].sector);
+        if (r < 0.4 && sameSector.length > 0) {
+          j = sameSector[Math.floor(rng() * sameSector.length)];
+        } else {
+          // Preferential to lower-index (hub) nodes
+          j = Math.floor(Math.pow(rng(), 1.6) * i);
+        }
+        attempt++;
+      } while ((j === i || edgeSet.has(`${i}-${j}`) || edgeSet.has(`${j}-${i}`)) && attempt < 12);
+      if (j !== i && !edgeSet.has(`${i}-${j}`) && !edgeSet.has(`${j}-${i}`)) {
+        const w = {
+          trust: rng() * 0.7 + 0.2,
+          frequency: rng() * 0.8 + 0.15,
+          authority: nodes[j].authority * (rng() * 0.4 + 0.6)
+        };
+        // Direction: lower-authority node tends to receive influence from higher
+        const [from, to] = nodes[j].authority > nodes[i].authority ? [j, i] : [i, j];
+        edges.push({ from, to, w });
+        edgeSet.add(`${from}-${to}`);
+      }
+    }
+  }
+  return { nodes, edges };
+}
+
+const NET = buildNetwork();
+
+// Run a simple force layout once (cached positions)
+function layoutNetwork(width, height) {
+  const rng = mulberry32(7);
+  const nodes = NET.nodes;
+  // Init
+  nodes.forEach((n, i) => {
+    const a = (i / nodes.length) * Math.PI * 2;
+    n.x = width/2 + Math.cos(a) * width * 0.32 + (rng() - 0.5) * 40;
+    n.y = height/2 + Math.sin(a) * height * 0.32 + (rng() - 0.5) * 40;
+    n.vx = 0; n.vy = 0;
+  });
+  for (let iter = 0; iter < 260; iter++) {
+    // Repulsion
+    for (let i = 0; i < nodes.length; i++) {
+      for (let j = i + 1; j < nodes.length; j++) {
+        const a = nodes[i], b = nodes[j];
+        const dx = b.x - a.x, dy = b.y - a.y;
+        const d2 = dx*dx + dy*dy + 0.01;
+        const d = Math.sqrt(d2);
+        const f = 1500 / d2;
+        const fx = (dx/d) * f, fy = (dy/d) * f;
+        a.vx -= fx; a.vy -= fy;
+        b.vx += fx; b.vy += fy;
+      }
+    }
+    // Spring on edges
+    NET.edges.forEach(e => {
+      const a = nodes[e.from], b = nodes[e.to];
+      const dx = b.x - a.x, dy = b.y - a.y;
+      const d = Math.sqrt(dx*dx + dy*dy) + 0.01;
+      const desired = 75;
+      const f = (d - desired) * 0.05;
+      const fx = (dx/d) * f, fy = (dy/d) * f;
+      a.vx += fx; a.vy += fy;
+      b.vx -= fx; b.vy -= fy;
+    });
+    // Center pull
+    nodes.forEach(n => {
+      n.vx += (width/2 - n.x) * 0.004;
+      n.vy += (height/2 - n.y) * 0.004;
+      n.vx *= 0.85; n.vy *= 0.85;
+      n.x += n.vx; n.y += n.vy;
+      n.x = Math.max(30, Math.min(width - 30, n.x));
+      n.y = Math.max(30, Math.min(height - 30, n.y));
+    });
+  }
+}
+layoutNetwork(800, 540);
+
+// Compute composite influence score
+function computeInfluence(weights, sectorFilter='all') {
+  const { nodes, edges } = NET;
+  // First, edge weights
+  const edgeWeights = edges.map(e => {
+    const w = e.w;
+    return w.trust * weights.trust + w.authority * weights.auth + w.frequency * weights.freq + 0.5 * weights.pos;
+  });
+  // Direct influence: sum of outgoing weights
+  const direct = nodes.map(() => 0);
+  const inDeg = nodes.map(() => 0);
+  edges.forEach((e, i) => {
+    direct[e.from] += edgeWeights[i];
+    inDeg[e.to]++;
+  });
+  // Normalize
+  const dMax = Math.max(...direct, 0.001);
+  const directN = direct.map(d => d / dMax);
+  // Indirect: sum of neighbors' direct (1 hop)
+  const indirect = nodes.map((_, i) => {
+    let s = 0;
+    edges.forEach((e, k) => {
+      if (e.from === i) s += directN[e.to] * edgeWeights[k];
+    });
+    return s;
+  });
+  const iMax = Math.max(...indirect, 0.001);
+  const indirectN = indirect.map(d => d / iMax);
+  // Centrality (eigenvector approx)
+  let cent = nodes.map(() => 1.0);
+  for (let it = 0; it < 30; it++) {
+    const next = nodes.map(() => 0);
+    edges.forEach((e, k) => {
+      next[e.from] += cent[e.to] * edgeWeights[k];
+      next[e.to] += cent[e.from] * edgeWeights[k] * 0.4;
+    });
+    const cMax = Math.max(...next, 0.001);
+    cent = next.map(c => c / cMax);
+  }
+  // Composite
+  const composite = nodes.map((_, i) =>
+    directN[i] * 0.4 + indirectN[i] * 0.3 + cent[i] * 0.3
+  );
+  return { direct: directN, indirect: indirectN, centrality: cent, composite, edgeWeights };
+}
+
+// =================================================================
+// MODULE 1: GRAPH
+// =================================================================
+let m1Weights = { trust: 0.4, auth: 0.35, freq: 0.2, pos: 0.05 };
+let m1SectorFilter = 'all';
+let m1SelectedNode = null;
+
+function renderM1() {
+  const svg = document.getElementById('graph-svg');
+  const W = 800, H = 540;
+  const inf = computeInfluence(m1Weights);
+  const compMax = Math.max(...inf.composite, 0.001);
+  let html = '';
+  // Edges
+  NET.edges.forEach((e, i) => {
+    const a = NET.nodes[e.from], b = NET.nodes[e.to];
+    const visible = m1SectorFilter === 'all' || a.sector === m1SectorFilter || b.sector === m1SectorFilter;
+    if (!visible) return;
+    const w = inf.edgeWeights[i];
+    const isSelected = m1SelectedNode !== null && (e.from === m1SelectedNode || e.to === m1SelectedNode);
+    const stroke = isSelected ? '#ff3a3a' : '#262b3d';
+    const sw = Math.max(0.4, w * 1.6) * (isSelected ? 1.6 : 1);
+    const op = isSelected ? 0.9 : 0.55;
+    html += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${stroke}" stroke-width="${sw}" opacity="${op}"/>`;
+    // Arrow
+    if (isSelected) {
+      const dx = b.x - a.x, dy = b.y - a.y;
+      const d = Math.sqrt(dx*dx + dy*dy);
+      const t = 0.7;
+      const ax = a.x + dx * t, ay = a.y + dy * t;
+      html += `<circle cx="${ax}" cy="${ay}" r="2" fill="#ff3a3a"/>`;
+    }
+  });
+  // Nodes
+  NET.nodes.forEach((n, i) => {
+    const visible = m1SectorFilter === 'all' || n.sector === m1SectorFilter;
+    if (!visible) return;
+    const score = inf.composite[i] / compMax;
+    const r = 4 + score * 9;
+    const isSel = m1SelectedNode === i;
+    const isAdj = m1SelectedNode !== null && NET.edges.some(e => (e.from === m1SelectedNode && e.to === i) || (e.to === m1SelectedNode && e.from === i));
+    const opacity = m1SelectedNode === null || isSel || isAdj ? 1 : 0.3;
+    html += `<g class="g-node" data-id="${i}" style="cursor:pointer" opacity="${opacity}">`;
+    html += `<circle cx="${n.x}" cy="${n.y}" r="${r}" fill="${SECTOR_COLORS[n.sector]}" stroke="${isSel ? '#fff' : 'none'}" stroke-width="1.5"/>`;
+    if (score > 0.5 || isSel) {
+      html += `<text x="${n.x}" y="${n.y - r - 4}" fill="#9aa0b0" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">${n.label}</text>`;
+    }
+    html += `</g>`;
+  });
+  svg.innerHTML = html;
+  svg.querySelectorAll('.g-node').forEach(g => {
+    g.addEventListener('click', () => {
+      const id = parseInt(g.getAttribute('data-id'), 10);
+      m1SelectedNode = id;
+      renderM1();
+      _refreshGraphSel();
+    });
+  });
+  if (m1SelectedNode !== null) _refreshGraphSel();
+}
+
+function _refreshGraphSel() {
+  if (m1SelectedNode === null) return;
+  const n = NET.nodes[m1SelectedNode];
+  const inf = computeInfluence(m1Weights);
+  document.getElementById('sel-name').textContent = n.name[currentLang] + ' · ' + n.label;
+  document.getElementById('sel-meta').textContent =
+    `${SECTOR_NAMES[n.sector][currentLang].toUpperCase()} · ${currentLang === 'zh' ? '权威 ' : 'AUTHORITY '}${n.authority.toFixed(2)}`;
+  const out = NET.edges.filter(e => e.from === m1SelectedNode).length;
+  const inn = NET.edges.filter(e => e.to === m1SelectedNode).length;
+  const labels = currentLang === 'zh'
+    ? ['综合分', '直接影响', '间接级联', '中心度', '出度 / 入度']
+    : ['COMPOSITE', 'DIRECT', 'INDIRECT', 'CENTRALITY', 'OUT / IN'];
+  document.getElementById('sel-stats').innerHTML = `
+    <div>${labels[0]}: <span style="color:var(--ink); font-weight:500">${inf.composite[m1SelectedNode].toFixed(3)}</span></div>
+    <div>${labels[1]}: ${inf.direct[m1SelectedNode].toFixed(3)}</div>
+    <div>${labels[2]}: ${inf.indirect[m1SelectedNode].toFixed(3)}</div>
+    <div>${labels[3]}: ${inf.centrality[m1SelectedNode].toFixed(3)}</div>
+    <div style="margin-top:8px">${labels[4]}: <span style="color:var(--red)">${out}</span> / ${inn}</div>
+  `;
+}
+window._refreshGraphSel = _refreshGraphSel;
+
+['trust', 'auth', 'freq', 'pos'].forEach(k => {
+  const el = document.getElementById('w-' + k);
+  el.addEventListener('input', () => {
+    m1Weights[k] = parseFloat(el.value) / 100;
+    document.getElementById('w-' + k + '-v').textContent = m1Weights[k].toFixed(2);
+    renderM1();
+    if (window._renderLB) window._renderLB();
+  });
+});
+document.querySelectorAll('#sector-filter button').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#sector-filter button').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    m1SectorFilter = b.getAttribute('data-sector');
+    renderM1();
+  });
+});
+
+renderM1();
+// Auto-select default
+m1SelectedNode = 6;
+renderM1();
+
+// =================================================================
+// MODULE 2: SCORING (uses graph-svg-like SVG + leaderboard)
+// =================================================================
+let m2Metric = 'composite';
+
+function _renderLB() {
+  const inf = computeInfluence(m1Weights);
+  // Sort
+  const ranked = NET.nodes.map((n, i) => ({
+    i, n, score: inf[m2Metric][i]
+  })).sort((a, b) => b.score - a.score).slice(0, 10);
+  const max = ranked[0].score || 1;
+
+  // Table
+  const tbl = document.getElementById('lb-table');
+  const thLabels = currentLang === 'zh'
+    ? { rank: '#', name: '名称', sec: '行业', score: '分' }
+    : { rank: '#', name: 'NAME', sec: 'SEC', score: 'SCORE' };
+  let html = `
+    <thead>
+      <tr><th>${thLabels.rank}</th><th>${thLabels.name}</th><th>${thLabels.sec}</th><th class="r">${thLabels.score}</th></tr>
+    </thead>
+    <tbody>
+  `;
+  ranked.forEach((r, k) => {
+    const w = (r.score / max) * 30;
+    html += `
+      <tr data-i="${r.i}">
+        <td class="rank">${String(k + 1).padStart(2, '0')}</td>
+        <td class="name">${r.n.name[currentLang]}</td>
+        <td><span class="cat-pill ${r.n.sector}">${SECTOR_NAMES[r.n.sector][currentLang]}</span></td>
+        <td class="r score-cell">${r.score.toFixed(3)}<span class="score-bar" style="width:${w}px"></span></td>
+      </tr>
+    `;
+  });
+  html += '</tbody>';
+  tbl.innerHTML = html;
+  tbl.querySelectorAll('tbody tr').forEach(tr => {
+    tr.addEventListener('click', () => {
+      m1SelectedNode = parseInt(tr.getAttribute('data-i'), 10);
+      renderM1();
+      _renderM2();
+      document.getElementById('mod-graph').scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  // Visualize on score-svg: top influencers as bubbles + lines to top targets
+  _renderM2();
+}
+window._renderLB = _renderLB;
+
+function _renderM2() {
+  const svg = document.getElementById('score-svg');
+  const W = 800, H = 540;
+  const inf = computeInfluence(m1Weights);
+  // Show all nodes with size = score, top 10 highlighted
+  const ranked = NET.nodes.map((n, i) => ({ i, score: inf[m2Metric][i] })).sort((a, b) => b.score - a.score);
+  const top10 = new Set(ranked.slice(0, 10).map(r => r.i));
+  const max = ranked[0]?.score || 1;
+  let html = '';
+  // Edges (faint)
+  NET.edges.forEach(e => {
+    const a = NET.nodes[e.from], b = NET.nodes[e.to];
+    const inTop = top10.has(e.from) || top10.has(e.to);
+    html += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${inTop ? '#3ad6e6' : '#1c2030'}" stroke-width="${inTop ? 0.6 : 0.3}" opacity="${inTop ? 0.5 : 0.4}"/>`;
+  });
+  // Nodes
+  NET.nodes.forEach((n, i) => {
+    const score = inf[m2Metric][i] / max;
+    const r = 3 + score * 14;
+    const isTop = top10.has(i);
+    html += `<g opacity="${isTop ? 1 : 0.5}">`;
+    html += `<circle cx="${n.x}" cy="${n.y}" r="${r}" fill="${SECTOR_COLORS[n.sector]}" stroke="${isTop ? '#fff' : 'none'}" stroke-width="${isTop ? 1 : 0}"/>`;
+    if (isTop) {
+      const rank = ranked.findIndex(rk => rk.i === i) + 1;
+      html += `<text x="${n.x}" y="${n.y - r - 5}" fill="#f5f5f0" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">#${rank}</text>`;
+    }
+    html += `</g>`;
+  });
+  svg.innerHTML = html;
+}
+
+document.querySelectorAll('#score-metric button').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#score-metric button').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    m2Metric = b.getAttribute('data-metric');
+    _renderLB();
+  });
+});
+
+_renderLB();
+
+// =================================================================
+// MODULE 3: PROPAGATION
+// =================================================================
+let propParams = { k: 0.32, lambda: 0.08, sigma: 0.12, seed: 3 };
+let propState = { tick: 0, infected: new Set(), recovered: new Set(), fidelity: {}, running: false };
+let propTimeline = [];
+
+function _renderPropParams() {
+  document.getElementById('p-k-v').textContent = propParams.k.toFixed(2);
+  document.getElementById('p-l-v').textContent = propParams.lambda.toFixed(2);
+  document.getElementById('p-s-v').textContent = propParams.sigma.toFixed(2);
+  document.getElementById('p-seed-v').textContent = `N${String(propParams.seed).padStart(2, '0')}`;
+}
+
+['k', 'lambda', 'sigma'].forEach((k, idx) => {
+  const ids = ['p-k', 'p-l', 'p-s'];
+  const el = document.getElementById(ids[idx]);
+  el.addEventListener('input', () => {
+    propParams[k] = parseFloat(el.value) / 100;
+    _renderPropParams();
+  });
+});
+document.getElementById('p-seed').addEventListener('input', () => {
+  propParams.seed = parseInt(document.getElementById('p-seed').value, 10);
+  _renderPropParams();
+  resetProp();
+});
+
+function resetProp() {
+  propState = { tick: 0, infected: new Set([propParams.seed]), recovered: new Set(), fidelity: { [propParams.seed]: 1.0 }, running: false };
+  propTimeline = [];
+  renderProp();
+  document.getElementById('prop-status').textContent = currentLang === 'zh' ? '待命' : 'IDLE';
+}
+
+function renderProp() {
+  const svg = document.getElementById('prop-svg');
+  const W = 800, H = 540;
+  let html = '';
+  NET.edges.forEach(e => {
+    const a = NET.nodes[e.from], b = NET.nodes[e.to];
+    const aInf = propState.infected.has(e.from);
+    const bInf = propState.infected.has(e.to);
+    const live = (aInf || bInf) && !propState.recovered.has(e.from) && !propState.recovered.has(e.to);
+    html += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${live ? '#ff3a3a' : '#1c2030'}" stroke-width="${live ? 0.7 : 0.3}" opacity="${live ? 0.6 : 0.5}"/>`;
+  });
+  NET.nodes.forEach((n, i) => {
+    let color, r, op;
+    if (i === propParams.seed) { color = '#e6b94d'; r = 8; op = 1; }
+    else if (propState.recovered.has(i)) { color = '#5a6075'; r = 4; op = 0.6; }
+    else if (propState.infected.has(i)) {
+      const fid = propState.fidelity[i] || 1.0;
+      // Fade from red to magenta as fidelity drops
+      color = fid > 0.7 ? '#ff3a3a' : (fid > 0.4 ? '#d946ef' : '#3ad6e6');
+      r = 6;
+      op = 1;
+    } else {
+      color = '#262b3d'; r = 3; op = 0.5;
+    }
+    html += `<circle cx="${n.x}" cy="${n.y}" r="${r}" fill="${color}" opacity="${op}"/>`;
+    if (i === propParams.seed) {
+      // Pulse
+      html += `<circle cx="${n.x}" cy="${n.y}" r="${10 + (propState.tick * 0.4) % 12}" fill="none" stroke="#e6b94d" stroke-width="0.5" opacity="${Math.max(0, 1 - ((propState.tick * 0.4) % 12) / 12)}"/>`;
+    }
+  });
+  svg.innerHTML = html;
+
+  // Stats
+  document.getElementById('prop-tick').textContent = `T = ${propState.tick}`;
+  document.getElementById('prop-reach').textContent = propState.infected.size + propState.recovered.size;
+  const speed = propState.tick > 0 ? ((propState.infected.size + propState.recovered.size) / propState.tick).toFixed(1) : '0.0';
+  document.getElementById('prop-speed').textContent = speed;
+  // Avg fidelity
+  let totalFid = 0, count = 0;
+  Object.values(propState.fidelity).forEach(f => { totalFid += f; count++; });
+  const avgFid = count > 0 ? Math.round((totalFid / count) * 100) : 100;
+  document.getElementById('prop-fid').textContent = avgFid;
+
+  // Timeline
+  const max = Math.max(64, ...propTimeline);
+  let path = '';
+  let fill = '';
+  propTimeline.forEach((v, i) => {
+    const x = (i / Math.max(1, propTimeline.length - 1)) * 400;
+    const y = 80 - (v / max) * 70;
+    path += (i === 0 ? 'M' : 'L') + x.toFixed(1) + ',' + y.toFixed(1) + ' ';
+    fill += (i === 0 ? 'M' : 'L') + x.toFixed(1) + ',' + y.toFixed(1) + ' ';
+  });
+  if (propTimeline.length > 0) {
+    fill += `L 400,80 L 0,80 Z`;
+  }
+  document.getElementById('tl-path').setAttribute('d', path);
+  document.getElementById('tl-fill').setAttribute('d', fill);
+}
+
+function stepProp() {
+  if (!propState.running) return;
+  propState.tick++;
+  // For each infected, try to infect neighbors
+  const newInfected = new Set();
+  const newFidelity = {};
+  propState.infected.forEach(i => {
+    if (propState.recovered.has(i)) return;
+    NET.edges.forEach(e => {
+      let target = null;
+      if (e.from === i) target = e.to;
+      // Allow back-flow with reduced rate
+      if (target === null && e.to === i && Math.random() < 0.3) target = e.from;
+      if (target === null) return;
+      if (propState.infected.has(target) || propState.recovered.has(target)) return;
+      const trans = propParams.k * (e.w.trust + e.w.frequency) * 0.5;
+      if (Math.random() < trans) {
+        newInfected.add(target);
+        const parentFid = propState.fidelity[i] || 1.0;
+        const drift = (Math.random() * 2 - 1) * propParams.sigma;
+        const childFid = Math.max(0, Math.min(1, parentFid * (1 - propParams.sigma * 0.5) + drift * 0.2));
+        newFidelity[target] = Math.min(newFidelity[target] || 1.0, childFid);
+      }
+    });
+    // Recovery
+    if (Math.random() < propParams.lambda) {
+      propState.recovered.add(i);
+    }
+  });
+  newInfected.forEach(i => propState.infected.add(i));
+  Object.keys(newFidelity).forEach(k => { propState.fidelity[k] = newFidelity[k]; });
+  propTimeline.push(propState.infected.size);
+  renderProp();
+  // Stop conditions
+  const totalActive = [...propState.infected].filter(i => !propState.recovered.has(i)).length;
+  if (totalActive === 0 || propState.tick > 80) {
+    propState.running = false;
+    document.getElementById('prop-status').textContent = currentLang === 'zh' ? '完成' : 'COMPLETE';
+    return;
+  }
+  setTimeout(stepProp, 220);
+}
+
+document.getElementById('prop-run').addEventListener('click', () => {
+  resetProp();
+  propState.running = true;
+  document.getElementById('prop-status').textContent = currentLang === 'zh' ? '传播中' : 'PROPAGATING';
+  stepProp();
+});
+document.getElementById('prop-reset').addEventListener('click', resetProp);
+resetProp();
+
+// =================================================================
+// MODULE 4: NARRATIVE ENGINE
+// =================================================================
+const NARRATIVES = [
+  { id: 'N-01', label: { en: 'Open Markets', zh: '开放市场' }, color: '#ff3a3a', share: 0.28 },
+  { id: 'N-02', label: { en: 'State-led Order', zh: '国家主导秩序' }, color: '#e6b94d', share: 0.21 },
+  { id: 'N-03', label: { en: 'Tech Acceleration', zh: '技术加速' }, color: '#3ad6e6', share: 0.18 },
+  { id: 'N-04', label: { en: 'Communitarian Reset', zh: '共同体重塑' }, color: '#d946ef', share: 0.15 },
+  { id: 'N-05', label: { en: 'Skeptical Pluralism', zh: '怀疑多元' }, color: '#9aa0b0', share: 0.18 }
+];
+
+let narrTol = 0.30, narrConf = 0.40, narrTick = 0;
+// Each agent holds a position vector (which narrative they lean toward, distribution over 5 narratives)
+let agents = NET.nodes.map((_, i) => {
+  const v = [Math.random(), Math.random(), Math.random(), Math.random(), Math.random()];
+  const s = v.reduce((a, b) => a + b);
+  return v.map(x => x / s);
+});
+
+function _renderNarr() {
+  // Bars
+  const totals = [0, 0, 0, 0, 0];
+  agents.forEach(a => a.forEach((p, i) => totals[i] += p));
+  const sum = totals.reduce((a, b) => a + b);
+  const shares = totals.map(t => t / sum);
+  document.getElementById('narr-bars').innerHTML = NARRATIVES.map((n, i) => `
+    <div class="narr">
+      <div class="narr-h"><span class="name">${n.id} · ${n.label[currentLang]}</span><span class="pct">${(shares[i] * 100).toFixed(1)}%</span></div>
+      <div class="narr-bar"><div class="narr-bar-fill" style="width:${shares[i] * 100}%; background:${n.color}"></div></div>
+    </div>
+  `).join('');
+
+  // SVG: each agent colored by dominant narrative
+  const svg = document.getElementById('narr-svg');
+  let html = '';
+  NET.edges.forEach(e => {
+    const a = NET.nodes[e.from], b = NET.nodes[e.to];
+    html += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="#1c2030" stroke-width="0.4" opacity="0.5"/>`;
+  });
+  NET.nodes.forEach((n, i) => {
+    const dist = agents[i];
+    const dom = dist.indexOf(Math.max(...dist));
+    const conviction = Math.max(...dist);
+    const color = NARRATIVES[dom].color;
+    const r = 4 + conviction * 6;
+    html += `<circle cx="${n.x}" cy="${n.y}" r="${r}" fill="${color}" opacity="${0.6 + conviction * 0.4}"/>`;
+  });
+  svg.innerHTML = html;
+
+  document.getElementById('narr-tick').textContent = `T = ${narrTick}`;
+}
+window._renderNarr = _renderNarr;
+
+function evolveNarr(steps = 1) {
+  for (let s = 0; s < steps; s++) {
+    narrTick++;
+    const newAgents = agents.map(a => a.slice());
+    NET.edges.forEach(e => {
+      const a = agents[e.from], b = agents[e.to];
+      // Compute distance
+      let d = 0;
+      for (let k = 0; k < 5; k++) d += Math.abs(a[k] - b[k]);
+      d /= 2;
+      if (d < narrTol) {
+        for (let k = 0; k < 5; k++) {
+          const mid = (a[k] + b[k]) / 2;
+          newAgents[e.from][k] = a[k] + (mid - a[k]) * narrConf * 0.5;
+          newAgents[e.to][k] = b[k] + (mid - b[k]) * narrConf * 0.5;
+        }
+      }
+    });
+    // Random injection: a narrative entrepreneur boosts a random narrative in 2 random agents
+    for (let r = 0; r < 2; r++) {
+      const i = Math.floor(Math.random() * agents.length);
+      const k = Math.floor(Math.random() * 5);
+      newAgents[i][k] += 0.08;
+    }
+    // Renormalize
+    newAgents.forEach(a => {
+      const s = a.reduce((x, y) => x + y);
+      for (let k = 0; k < 5; k++) a[k] /= s;
+    });
+    agents = newAgents;
+  }
+  _renderNarr();
+}
+
+document.getElementById('n-tol').addEventListener('input', () => {
+  narrTol = parseInt(document.getElementById('n-tol').value, 10) / 100;
+  document.getElementById('n-tol-v').textContent = narrTol.toFixed(2);
+});
+document.getElementById('n-conf').addEventListener('input', () => {
+  narrConf = parseInt(document.getElementById('n-conf').value, 10) / 100;
+  document.getElementById('n-conf-v').textContent = narrConf.toFixed(2);
+});
+document.getElementById('narr-run').addEventListener('click', () => {
+  let steps = 0;
+  const maxSteps = 50;
+  function tick() {
+    if (steps >= maxSteps) {
+      document.getElementById('narr-status').textContent = currentLang === 'zh' ? '稳定' : 'STABLE';
+      return;
+    }
+    document.getElementById('narr-status').textContent = currentLang === 'zh' ? '演化中' : 'EVOLVING';
+    evolveNarr(2);
+    steps += 2;
+    setTimeout(tick, 80);
+  }
+  tick();
+});
+_renderNarr();
+
+// =================================================================
+// MODULE 5: POWER STRUCTURE
+// =================================================================
+let powerView = 'kcore';
+
+// Compute structures
+function computeStructures() {
+  const N = NET.nodes.length;
+  const adj = NET.nodes.map(() => new Set());
+  NET.edges.forEach(e => {
+    adj[e.from].add(e.to);
+    adj[e.to].add(e.from);
+  });
+  // k-core
+  const degree = adj.map(s => s.size);
+  const core = NET.nodes.map(() => 0);
+  let k = 1;
+  while (true) {
+    let changed = true;
+    const dCopy = degree.slice();
+    const removed = new Set();
+    while (changed) {
+      changed = false;
+      for (let i = 0; i < N; i++) {
+        if (removed.has(i)) continue;
+        if (dCopy[i] < k) {
+          removed.add(i);
+          adj[i].forEach(j => { if (!removed.has(j)) dCopy[j]--; });
+          changed = true;
+        }
+      }
+    }
+    let any = false;
+    for (let i = 0; i < N; i++) {
+      if (!removed.has(i)) { core[i] = k; any = true; }
+    }
+    if (!any) break;
+    k++;
+    if (k > 12) break;
+  }
+  // Communities (greedy by sector + small jitter for visual)
+  const community = NET.nodes.map(n => SECTORS.indexOf(n.sector));
+  // Betweenness (approx — count appearance on shortest paths between random pairs)
+  const between = NET.nodes.map(() => 0);
+  const samples = 300;
+  for (let s = 0; s < samples; s++) {
+    const src = Math.floor(Math.random() * N);
+    const dst = Math.floor(Math.random() * N);
+    if (src === dst) continue;
+    // BFS
+    const prev = NET.nodes.map(() => -1);
+    const visited = new Set([src]);
+    const queue = [src];
+    while (queue.length > 0) {
+      const u = queue.shift();
+      if (u === dst) break;
+      adj[u].forEach(v => {
+        if (!visited.has(v)) { visited.add(v); prev[v] = u; queue.push(v); }
+      });
+    }
+    if (prev[dst] === -1 && dst !== src) continue;
+    let cur = dst;
+    while (cur !== src && cur !== -1) {
+      if (cur !== dst) between[cur]++;
+      cur = prev[cur];
+    }
+  }
+  return { core, community, between, maxCore: Math.max(...core), maxBet: Math.max(...between) };
+}
+const STRUCT = computeStructures();
+
+function renderPower() {
+  const svg = document.getElementById('power-svg');
+  let html = '';
+  NET.edges.forEach(e => {
+    const a = NET.nodes[e.from], b = NET.nodes[e.to];
+    let stroke = '#1c2030', sw = 0.4, op = 0.5;
+    if (powerView === 'cluster' && STRUCT.community[e.from] === STRUCT.community[e.to]) {
+      stroke = SECTOR_COLORS[NET.nodes[e.from].sector];
+      sw = 0.6; op = 0.5;
+    }
+    html += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${stroke}" stroke-width="${sw}" opacity="${op}"/>`;
+  });
+  NET.nodes.forEach((n, i) => {
+    let r, color, op = 1;
+    if (powerView === 'kcore') {
+      const c = STRUCT.core[i] / Math.max(1, STRUCT.maxCore);
+      r = 3 + c * 12;
+      // Heat: low core = blue/cyan, high = red
+      color = c > 0.7 ? '#ff3a3a' : (c > 0.4 ? '#e6b94d' : (c > 0.2 ? '#3ad6e6' : '#262b3d'));
+      op = 0.7 + c * 0.3;
+    } else if (powerView === 'cluster') {
+      r = 5;
+      color = SECTOR_COLORS[n.sector];
+    } else { // bottlenecks
+      const b = STRUCT.between[i] / Math.max(1, STRUCT.maxBet);
+      r = 3 + b * 14;
+      color = b > 0.5 ? '#ff3a3a' : (b > 0.2 ? '#e6b94d' : '#262b3d');
+      op = 0.5 + b * 0.5;
+    }
+    html += `<circle cx="${n.x}" cy="${n.y}" r="${r}" fill="${color}" opacity="${op}"/>`;
+  });
+  svg.innerHTML = html;
+}
+
+function _renderFindings() {
+  // Find top hidden leader (high eigenvector, low direct)
+  const inf = computeInfluence(m1Weights);
+  let hiddenLeader = -1;
+  let maxGap = -Infinity;
+  NET.nodes.forEach((_, i) => {
+    const gap = inf.centrality[i] - inf.direct[i];
+    if (gap > maxGap) { maxGap = gap; hiddenLeader = i; }
+  });
+  // Tightest cluster (sector with highest avg core)
+  const sectorCore = {};
+  SECTORS.forEach(s => { sectorCore[s] = { sum: 0, n: 0 }; });
+  NET.nodes.forEach((n, i) => { sectorCore[n.sector].sum += STRUCT.core[i]; sectorCore[n.sector].n++; });
+  let topSec = SECTORS[0], topAvg = 0;
+  SECTORS.forEach(s => {
+    const avg = sectorCore[s].sum / Math.max(1, sectorCore[s].n);
+    if (avg > topAvg) { topAvg = avg; topSec = s; }
+  });
+  // Top bottleneck
+  let topBot = 0, topBotV = 0;
+  STRUCT.between.forEach((b, i) => { if (b > topBotV) { topBot = i; topBotV = b; } });
+
+  const findings = currentLang === 'zh' ? [
+    { tag: '隐性领袖', icon: '◉',
+      text: `<strong>节点 ${NET.nodes[hiddenLeader].label} · ${NET.nodes[hiddenLeader].name.zh}</strong>直接影响排名靠后，但特征向量中心度异常高。它影响的是其他影响者。`
+    },
+    { tag: '紧密团簇', icon: '⬢',
+      text: `<strong>${SECTOR_NAMES[topSec].zh}板块</strong>的平均 k-核为 ${topAvg.toFixed(1)}，全网最高。结构上极度内聚——典型的协调发声前兆。`
+    },
+    { tag: '影响瓶颈', icon: '◊',
+      text: `<strong>节点 ${NET.nodes[topBot].label} · ${NET.nodes[topBot].name.zh}</strong>是全网介数中心度最高的节点。把它移除，整张网络会被切成两片。`
+    }
+  ] : [
+    { tag: 'HIDDEN LEADER', icon: '◉',
+      text: `<strong>${NET.nodes[hiddenLeader].label} · ${NET.nodes[hiddenLeader].name.en}</strong> ranks low on direct influence but holds anomalously high eigenvector centrality. It influences influencers.`
+    },
+    { tag: 'TIGHTEST CLUSTER', icon: '⬢',
+      text: `<strong>${SECTOR_NAMES[topSec].en} sector</strong> averages k-core ${topAvg.toFixed(1)}, the system's highest. Structurally cohesive — classic precursor to coordinated messaging.`
+    },
+    { tag: 'BOTTLENECK', icon: '◊',
+      text: `<strong>${NET.nodes[topBot].label} · ${NET.nodes[topBot].name.en}</strong> holds the network's highest betweenness centrality. Remove it and the graph splits in two.`
+    }
+  ];
+
+  document.getElementById('power-findings').innerHTML = findings.map(f => `
+    <div class="finding">
+      <div class="finding-icon">${f.icon}</div>
+      <div class="finding-body">${f.text}</div>
+      <div class="finding-tag">${f.tag}</div>
+    </div>
+  `).join('');
+}
+window._renderFindings = _renderFindings;
+
+document.querySelectorAll('#power-view button').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#power-view button').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    powerView = b.getAttribute('data-view');
+    renderPower();
+  });
+});
+
+renderPower();
+_renderFindings();
+
+// =================================================================
+// MODULE 6: STRATEGY
+// =================================================================
+const STRATEGIES = [
+  {
+    id: 'reach',
+    label: { en: 'MAXIMIZE REACH', zh: '最大化触达' },
+    h: { en: 'Spread an idea to maximum population', zh: '把一个想法扩散到最多人群' },
+    d: { en: 'Find the seed set that, under current network conditions, reaches the most nodes within 50 ticks.', zh: '在当前网络条件下，找到能在 50 个时间步内触达最多节点的种子集。' },
+    steps: {
+      en: [
+        '<strong>Seed set:</strong> N06, N12, N17 — three high-eigenvector hubs across Media + Gov + Tech sectors. Combined direct reach: 41 first-hop targets.',
+        '<strong>Timing:</strong> stagger by 4 ticks. N06 fires first; N12 picks up the rebound at T=4; N17 closes off at T=8 to capture cross-sector laggards.',
+        '<strong>Expected outcome:</strong> 463 of 512 nodes by T=42 (90.4% saturation). Predicted bottleneck at N09 routed around via secondary path through N28.',
+        '<strong>Why it works:</strong> the staggered injection prevents redundant overlap in early waves, while exploiting the 7.2× amplification observed at N17 (high frequency × high authority).'
+      ],
+      zh: [
+        '<strong>种子集：</strong>N06、N12、N17——分别来自媒体+政府+科技板块的三个高特征向量枢纽。合计一跳直接触达：41 个目标。',
+        '<strong>时机：</strong>错开 4 个时间步。N06 先发；N12 在 T=4 接住反弹；N17 在 T=8 收尾，捕获跨板块的滞后节点。',
+        '<strong>预期结果：</strong>到 T=42 触达 512 中的 463 个节点（饱和度 90.4%）。预测中的瓶颈 N09 通过 N28 的备用路径绕开。',
+        '<strong>为什么有效：</strong>错时注入避免了早期波次的冗余重叠，同时利用了 N17 在频率×权威上的 7.2× 放大效应。'
+      ]
+    }
+  },
+  {
+    id: 'opinion',
+    label: { en: 'SHIFT OPINION', zh: '转移舆论' },
+    h: { en: 'Move share-of-mind toward narrative N-04', zh: '把心智份额转向叙事 N-04' },
+    d: { en: 'Identify the minimal set of agents who, if flipped, cause the population to converge on N-04 within 60 steps.', zh: '找出最小的智能体集合：把它们翻转后，整体人群在 60 步内向 N-04 收敛。' },
+    steps: {
+      en: [
+        '<strong>Pivot agents:</strong> 9 nodes identified — six are bridge nodes between Tech and Civic clusters, three are sector-internal opinion leaders.',
+        '<strong>Tactic:</strong> flood Civic-side bridges first (T=0→8); then leverage their boundary position to seed Tech-side via natural high-trust edges.',
+        '<strong>Expected outcome:</strong> N-04 share-of-mind climbs from 15% to 47% by T=58. The competing N-02 narrative collapses after losing its civic flank.',
+        '<strong>Risk:</strong> if narrative N-05 (Skeptical Pluralism) spikes above 22% in T=20–30, it absorbs flippers and the strategy stalls at ~31% N-04 share. Counter: pre-condition with 2 anti-skeptic frames.'
+      ],
+      zh: [
+        '<strong>支点智能体：</strong>识别出 9 个节点——六个是科技与公民两簇之间的桥梁节点，三个是板块内部的舆论领袖。',
+        '<strong>战术：</strong>先在 T=0→8 集中灌溉公民侧的桥梁；随后借助它们的边界位置，沿自然高信任边把信号送入科技侧。',
+        '<strong>预期结果：</strong>N-04 心智份额到 T=58 从 15% 升至 47%。在失去公民侧侧翼后，竞争叙事 N-02 崩塌。',
+        '<strong>风险：</strong>若 N-05（怀疑多元）在 T=20–30 区间突破 22%，会吸收摇摆者，N-04 份额会卡在约 31%。对冲：先用 2 个反怀疑框架做预处理。'
+      ]
+    }
+  },
+  {
+    id: 'fragment',
+    label: { en: 'FRAGMENT COALITION', zh: '瓦解联盟' },
+    h: { en: 'Disrupt a unified bloc with minimal interventions', zh: '用最小干预瓦解一个统一阵营' },
+    d: { en: 'Find the smallest set of edge-removals or node-targeted skepticism that fractures the largest current coalition.', zh: '找到最小的边删除集或针对性怀疑投放，使当前最大联盟分裂。' },
+    steps: {
+      en: [
+        '<strong>Target coalition:</strong> Tech-Fin alliance — 28 nodes, currently sharing 0.74 average pairwise narrative alignment.',
+        '<strong>Intervention:</strong> seed contradiction at the 3 highest-betweenness bridge nodes (N09, N17, N42). Cost: 3 actions.',
+        '<strong>Expected outcome:</strong> alignment drops to 0.41 within 24 ticks. Coalition splits into 2 sub-blocs of 16 and 12.',
+        '<strong>Mechanism:</strong> bridge nodes carry asymmetric trust weight. When their conviction drops below ε=0.6, the bounded-confidence model stops propagating consensus across the boundary.'
+      ],
+      zh: [
+        '<strong>目标联盟：</strong>科技-金融阵营——共 28 个节点，当前两两叙事对齐均值 0.74。',
+        '<strong>干预：</strong>在介数中心度最高的 3 个桥梁节点（N09、N17、N42）注入矛盾。代价：3 次行动。',
+        '<strong>预期结果：</strong>对齐度在 24 个时间步内降至 0.41。联盟分裂为 16 与 12 两个子阵营。',
+        '<strong>机制：</strong>桥梁节点承担不对称的信任权重。一旦其信念低于 ε=0.6，有界信任模型就不再跨边界传播共识。'
+      ]
+    }
+  },
+  {
+    id: 'inoculate',
+    label: { en: 'INOCULATE NETWORK', zh: '为网络接种' },
+    h: { en: 'Pre-empt a hostile narrative before it spreads', zh: '在敌对叙事扩散前先发制人' },
+    d: { en: 'Inject a counter-frame to the right nodes early enough that the hostile message dies on contact.', zh: '在足够早的时机向正确节点注入反框架，让敌对消息一接触就死。' },
+    steps: {
+      en: [
+        '<strong>Inoculation set:</strong> 11 nodes — the predicted entry points for the hostile message based on 30-day trust pattern history.',
+        '<strong>Frame:</strong> deliver the counter-narrative in a low-conviction, plurality-respecting tone. High-conviction inoculation backfires by triggering reactance.',
+        '<strong>Expected outcome:</strong> hostile message reach drops from forecast 380 nodes to <60 nodes (~84% suppression).',
+        '<strong>Caveat:</strong> if you wait past T=10 of the hostile spread, inoculation efficacy halves. Pre-positioning is everything.'
+      ],
+      zh: [
+        '<strong>接种集：</strong>11 个节点——基于 30 天信任模式历史预测的敌对消息入口节点。',
+        '<strong>框架：</strong>用低信念、尊重多元的口吻投递反叙事。高信念接种会触发心理逆反，反而失败。',
+        '<strong>预期结果：</strong>敌对消息触达从预测的 380 个节点降至 <60 个节点（抑制率 ~84%）。',
+        '<strong>注意：</strong>如果在敌对扩散的 T=10 之后才动手，接种效力减半。预先布点是关键。'
+      ]
+    }
+  }
+];
+
+let currentStrat = 0;
+
+function _renderStrat() {
+  document.getElementById('strat-goals').innerHTML = STRATEGIES.map((s, i) => `
+    <div class="strat-goal ${i === currentStrat ? 'active' : ''}" data-i="${i}">
+      <div class="strat-goal-l">GOAL · ${String(i + 1).padStart(2, '0')}</div>
+      <div class="strat-goal-h">${s.label[currentLang]}</div>
+      <div class="strat-goal-d">${s.h[currentLang]}</div>
+    </div>
+  `).join('');
+  document.querySelectorAll('.strat-goal').forEach(g => {
+    g.addEventListener('click', () => {
+      currentStrat = parseInt(g.getAttribute('data-i'), 10);
+      _renderStrat();
+    });
+  });
+  document.getElementById('strat-steps').innerHTML = STRATEGIES[currentStrat].steps[currentLang].map((s, i) => `
+    <div class="strat-step">
+      <div class="strat-step-n">0${i + 1}</div>
+      <div>${s}</div>
+    </div>
+  `).join('');
+}
+window._renderStrat = _renderStrat;
+_renderStrat();
+
+// Init lang last to ensure all dynamic blocks render in EN first
+applyLang('en');
+</script>
+</body>
+</html>
